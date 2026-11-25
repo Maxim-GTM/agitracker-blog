@@ -1,0 +1,200 @@
+{
+  "reviewDate": "2026-11-26",
+  "sources": [
+    {
+      "url": "https://docs.getbifrost.ai/enterprise/overview",
+      "status": 200,
+      "resolved": "https://docs.getbifrost.ai/enterprise/overview"
+    },
+    {
+      "url": "https://docs.getbifrost.ai/features/complexity-router",
+      "status": 200,
+      "resolved": "https://docs.getbifrost.ai/features/complexity-router"
+    },
+    {
+      "url": "https://docs.getbifrost.ai/features/governance/mcp-tools",
+      "status": 200,
+      "resolved": "https://docs.getbifrost.ai/features/governance/mcp-tools"
+    },
+    {
+      "url": "https://docs.getbifrost.ai/features/governance/virtual-keys",
+      "status": 200,
+      "resolved": "https://docs.getbifrost.ai/features/governance/virtual-keys"
+    },
+    {
+      "url": "https://docs.getbifrost.ai/features/observability/content-logging",
+      "status": 200,
+      "resolved": "https://docs.getbifrost.ai/features/observability/content-logging"
+    },
+    {
+      "url": "https://docs.getbifrost.ai/features/observability/default",
+      "status": 200,
+      "resolved": "https://docs.getbifrost.ai/features/observability/default"
+    },
+    {
+      "url": "https://docs.getbifrost.ai/features/observability/latency-breakdown",
+      "status": 200,
+      "resolved": "https://docs.getbifrost.ai/features/observability/latency-breakdown"
+    },
+    {
+      "url": "https://docs.getbifrost.ai/features/otel",
+      "status": 200,
+      "resolved": "https://docs.getbifrost.ai/features/otel"
+    },
+    {
+      "url": "https://docs.getbifrost.ai/features/prompt-caching",
+      "status": 200,
+      "resolved": "https://docs.getbifrost.ai/features/prompt-caching"
+    },
+    {
+      "url": "https://docs.getbifrost.ai/features/retries-and-fallbacks",
+      "status": 200,
+      "resolved": "https://docs.getbifrost.ai/features/retries-and-fallbacks"
+    },
+    {
+      "url": "https://docs.getbifrost.ai/features/routers",
+      "status": 200,
+      "resolved": "https://docs.getbifrost.ai/features/routers"
+    },
+    {
+      "url": "https://docs.getbifrost.ai/features/telemetry",
+      "status": 200,
+      "resolved": "https://docs.getbifrost.ai/features/telemetry"
+    },
+    {
+      "url": "https://docs.getbifrost.ai/mcp/code-mode",
+      "status": 200,
+      "resolved": "https://docs.getbifrost.ai/mcp/code-mode"
+    },
+    {
+      "url": "https://docs.getbifrost.ai/mcp/connecting-to-servers",
+      "status": 200,
+      "resolved": "https://docs.getbifrost.ai/mcp/connecting-to-servers"
+    },
+    {
+      "url": "https://docs.getbifrost.ai/mcp/connections",
+      "status": 200,
+      "resolved": "https://docs.getbifrost.ai/mcp/connections"
+    },
+    {
+      "url": "https://docs.getbifrost.ai/mcp/filtering",
+      "status": 200,
+      "resolved": "https://docs.getbifrost.ai/mcp/filtering"
+    },
+    {
+      "url": "https://docs.getbifrost.ai/mcp/gateway-auth",
+      "status": 200,
+      "resolved": "https://docs.getbifrost.ai/mcp/gateway-auth"
+    },
+    {
+      "url": "https://docs.getbifrost.ai/mcp/openapi-servers",
+      "status": 200,
+      "resolved": "https://docs.getbifrost.ai/mcp/openapi-servers"
+    },
+    {
+      "url": "https://docs.getbifrost.ai/mcp/overview",
+      "status": 200,
+      "resolved": "https://docs.getbifrost.ai/mcp/overview"
+    },
+    {
+      "url": "https://docs.getbifrost.ai/mcp/per-caller-discovery",
+      "status": 200,
+      "resolved": "https://docs.getbifrost.ai/mcp/per-caller-discovery"
+    },
+    {
+      "url": "https://docs.getbifrost.ai/mcp/resources-and-prompts",
+      "status": 200,
+      "resolved": "https://docs.getbifrost.ai/mcp/resources-and-prompts"
+    },
+    {
+      "url": "https://docs.getbifrost.ai/mcp/sessions",
+      "status": 200,
+      "resolved": "https://docs.getbifrost.ai/mcp/sessions"
+    },
+    {
+      "url": "https://docs.getbifrost.ai/mcp/tool-execution",
+      "status": 200,
+      "resolved": "https://docs.getbifrost.ai/mcp/tool-execution"
+    },
+    {
+      "url": "https://docs.getbifrost.ai/mcp/virtual-mcps",
+      "status": 200,
+      "resolved": "https://docs.getbifrost.ai/mcp/virtual-mcps"
+    },
+    {
+      "url": "https://docs.getbifrost.ai/providers/custom-pricing",
+      "status": 200,
+      "resolved": "https://docs.getbifrost.ai/providers/custom-pricing"
+    },
+    {
+      "url": "https://docs.getbifrost.ai/providers/provider-routing",
+      "status": 200,
+      "resolved": "https://docs.getbifrost.ai/providers/provider-routing"
+    },
+    {
+      "url": "https://docs.getbifrost.ai/providers/request-options",
+      "status": 200,
+      "resolved": "https://docs.getbifrost.ai/providers/request-options"
+    },
+    {
+      "url": "https://docs.getbifrost.ai/providers/routing-rules",
+      "status": 200,
+      "resolved": "https://docs.getbifrost.ai/providers/routing-rules"
+    },
+    {
+      "url": "https://docs.getbifrost.ai/providers/session-affinity",
+      "status": 200,
+      "resolved": "https://docs.getbifrost.ai/providers/session-affinity"
+    },
+    {
+      "url": "https://docs.litellm.ai/docs/mcp",
+      "status": 200,
+      "resolved": "https://docs.litellm.ai/docs/mcp"
+    },
+    {
+      "url": "https://docs.litellm.ai/docs/proxy/logging",
+      "status": 200,
+      "resolved": "https://docs.litellm.ai/docs/proxy/logging"
+    },
+    {
+      "url": "https://docs.litellm.ai/docs/routing",
+      "status": 200,
+      "resolved": "https://docs.litellm.ai/docs/routing"
+    },
+    {
+      "url": "https://gofastmcp.com/docs/integrations/openapi",
+      "status": 200,
+      "resolved": "https://gofastmcp.com/docs/integrations/openapi"
+    },
+    {
+      "url": "https://gofastmcp.com/docs/servers/composition",
+      "status": 200,
+      "resolved": "https://gofastmcp.com/docs/servers/composition"
+    },
+    {
+      "url": "https://gofastmcp.com/docs/servers/transforms/tool-transformation",
+      "status": 200,
+      "resolved": "https://gofastmcp.com/docs/servers/transforms/tool-transformation"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/api-management/export-rest-mcp-server",
+      "status": 200,
+      "resolved": "https://learn.microsoft.com/en-us/azure/api-management/export-rest-mcp-server"
+    },
+    {
+      "url": "https://modelcontextprotocol.io/docs/learn/architecture",
+      "status": 200,
+      "resolved": "https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture"
+    },
+    {
+      "url": "https://portkey.ai/docs/product/ai-gateway/configs",
+      "status": 200,
+      "resolved": "https://portkey.ai/docs/product/ai-gateway/configs"
+    },
+    {
+      "url": "https://portkey.ai/docs/product/observability",
+      "status": 200,
+      "resolved": "https://portkey.ai/docs/product/observability"
+    }
+  ]
+}

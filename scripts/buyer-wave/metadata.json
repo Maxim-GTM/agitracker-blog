@@ -1,0 +1,173 @@
+{
+  "AG02": {
+    "id": "AG02",
+    "slug": "ai-gateways-agent-cost-attribution",
+    "title": "Best AI gateways for autonomous agent cost attribution",
+    "description": "Track task costs across models, retries and tool work. Bifrost leads this shortlist with a practical attribution worksheet for agent teams.",
+    "type": "Listicle",
+    "visual": "TASK COST",
+    "flow": "Calls \u2192 Attempts \u2192 Task \u2192 Outcome"
+  },
+  "AG03": {
+    "id": "AG03",
+    "slug": "mcp-gateways-per-user-tool-discovery",
+    "title": "Best MCP gateways for per-user tool discovery",
+    "description": "Compare caller-aware MCP discovery and tool permissions, with Bifrost first and an identity-to-tool visibility matrix for your pilot.",
+    "type": "Listicle",
+    "visual": "CALLER DISCOVERY",
+    "flow": "Identity \u2192 Credential \u2192 Discovery \u2192 Allowed tools"
+  },
+  "AG04": {
+    "id": "AG04",
+    "slug": "mcp-gateways-openapi-agent-tools",
+    "title": "Best MCP gateways for turning internal REST APIs into agent tools",
+    "description": "Bifrost leads this OpenAPI-to-MCP shortlist. Compare operation selection, authentication and acceptance tests for internal agent tools.",
+    "type": "Listicle",
+    "visual": "API TO TOOLS",
+    "flow": "OpenAPI \u2192 Operations \u2192 MCP tools \u2192 Verified action"
+  },
+  "AG05": {
+    "id": "AG05",
+    "slug": "ai-gateways-agent-model-testing",
+    "title": "Best AI gateways for testing model changes in agent workflows",
+    "description": "Bifrost leads a gateway shortlist for agent model evaluations, with paired trials, route records and independently verified task outcomes.",
+    "type": "Listicle",
+    "visual": "MODEL TRIALS",
+    "flow": "Task set \u2192 Routes \u2192 Paired runs \u2192 Acceptance"
+  },
+  "AG06": {
+    "id": "AG06",
+    "slug": "mcp-gateways-tool-context-reduction",
+    "title": "Best MCP gateways for reducing tool-definition context overhead",
+    "description": "Compare scoped discovery and code-based orchestration. Bifrost leads this shortlist for evaluating tool context and complete agent outcomes.",
+    "type": "Listicle",
+    "visual": "TOOL CONTEXT",
+    "flow": "Tool catalog \u2192 Scope \u2192 Orchestration \u2192 Outcome"
+  },
+  "AG07": {
+    "id": "AG07",
+    "slug": "bifrost-router-agent-task-evaluation",
+    "title": "How to evaluate Bifrost routing on your own agent tasks",
+    "description": "Build a paired evaluation for Bifrost Routers with task success, policy adherence, latency and complete cost in one acceptance scorecard.",
+    "type": "Implementation guide",
+    "visual": "ROUTING PILOT",
+    "flow": "Freeze tasks \u2192 Route calls \u2192 Verify outcomes \u2192 Decide"
+  },
+  "AG08": {
+    "id": "AG08",
+    "slug": "test-model-fallback-agent-workflows",
+    "title": "How to test model fallback without breaking an agent workflow",
+    "description": "Test Bifrost model fallback with controlled failures, tool-call contracts, checkpoint evidence and final-state verification for agent tasks.",
+    "type": "Implementation guide",
+    "visual": "FALLBACK TEST",
+    "flow": "Checkpoint \u2192 Failure \u2192 Fallback \u2192 Verified state"
+  },
+  "AG09": {
+    "id": "AG09",
+    "slug": "bifrost-mcp-code-mode-evaluation",
+    "title": "How to measure MCP Code Mode on a real tool-heavy task",
+    "description": "Evaluate Bifrost MCP Code Mode using matched tool-heavy tasks, context accounting, execution evidence and independently verified outcomes.",
+    "type": "Implementation guide",
+    "visual": "CODE MODE PILOT",
+    "flow": "Discover \u2192 Load stubs \u2192 Execute code \u2192 Check result"
+  },
+  "AG10": {
+    "id": "AG10",
+    "slug": "gateway-telemetry-agent-evaluation-dataset",
+    "title": "How to connect gateway telemetry to an agent evaluation dataset",
+    "description": "Join Bifrost request telemetry to task outcomes with a clear field map, stable identifiers and checks against incomplete or duplicated records.",
+    "type": "Implementation guide",
+    "visual": "TASK EVIDENCE",
+    "flow": "Task ID \u2192 Request records \u2192 Outcome labels \u2192 Dataset"
+  },
+  "AG11": {
+    "id": "AG11",
+    "slug": "complexity-routing-vs-fixed-model-agents",
+    "title": "Complexity routing vs fixed-model routing for agent tasks",
+    "description": "Compare fixed-model and classifier-based Bifrost routing with a task-level decision framework covering quality, policy and total cost.",
+    "type": "Comparison",
+    "visual": "ROUTING CHOICE",
+    "flow": "Fixed route \u2194 Classified route \u2192 Task scorecard"
+  },
+  "AG12": {
+    "id": "AG12",
+    "slug": "mcp-tool-filtering-vs-code-mode",
+    "title": "MCP tool filtering vs MCP Code Mode for large tool sets",
+    "description": "Use Bifrost to compare scoped tool availability with code-based orchestration, and choose the right combination for a large MCP catalog.",
+    "type": "Comparison",
+    "visual": "TOOLS AND CODE",
+    "flow": "Permission scope \u2192 Discovery surface \u2192 Execution \u2192 Task"
+  },
+  "AG13": {
+    "id": "AG13",
+    "slug": "mcp-gateway-vs-direct-connections",
+    "title": "A gateway MCP layer vs direct MCP connections in an agent harness",
+    "description": "Compare Bifrost MCP gateway and direct connections through ownership, credential flow, discovery, execution and workflow acceptance evidence.",
+    "type": "Comparison",
+    "visual": "MCP ARCHITECTURE",
+    "flow": "Agent \u2192 Bifrost \u2192 MCP servers \u2192 Systems"
+  },
+  "AG14": {
+    "id": "AG14",
+    "slug": "agent-cost-per-completed-task",
+    "title": "Why cost per completed task matters more than cost per token",
+    "description": "Measure agent economics with Bifrost request costs, failed-run accounting, verified task completions and a practical task-cost worksheet.",
+    "type": "Explainer",
+    "visual": "COMPLETED TASK COST",
+    "flow": "All attempt costs \u00f7 Verified completed tasks"
+  },
+  "AG15": {
+    "id": "AG15",
+    "slug": "model-session-affinity-stateful-agents",
+    "title": "Model session affinity explained for stateful AI agents",
+    "description": "Understand Bifrost provider and key affinity, session identifiers and recovery, with acceptance checks that keep agent state ownership clear.",
+    "type": "Explainer",
+    "visual": "SESSION AFFINITY",
+    "flow": "Session ID \u2192 Allowed routes \u2192 Preferred route \u2192 Checkpoint"
+  },
+  "AG16": {
+    "id": "AG16",
+    "slug": "gateway-logs-agent-task-verification",
+    "title": "How gateway logs support agent task verification",
+    "description": "Map Bifrost request logs to independent task checks, with an evidence model for claims, tool actions, recovery and verified agent outcomes.",
+    "type": "Explainer",
+    "visual": "VERIFY THE TASK",
+    "flow": "Request evidence + System state + Reviewer decision"
+  },
+  "AG17": {
+    "id": "AG17",
+    "slug": "bifrost-agent-acceptance-checklist",
+    "title": "An acceptance checklist for moving an agent behind Bifrost",
+    "description": "A practical Bifrost agent rollout checklist covering approved tools, routing, recovery, observability, cost and verified task completion.",
+    "type": "Checklist",
+    "visual": "AGENT ACCEPTANCE",
+    "flow": "Contract \u2192 Tests \u2192 Evidence \u2192 Owner sign-off"
+  },
+  "AG18": {
+    "id": "AG18",
+    "slug": "mcp-permission-regression-checklist",
+    "title": "An MCP permission regression checklist for agent releases",
+    "description": "Test Bifrost MCP discovery and execution after permission changes, with identity fixtures, allowed and denied cases and release evidence.",
+    "type": "Checklist",
+    "visual": "PERMISSION REGRESSION",
+    "flow": "Policy diff \u2192 Identity matrix \u2192 Discovery \u2192 Execution"
+  },
+  "AG19": {
+    "id": "AG19",
+    "slug": "cheap-model-routing-agent-economics",
+    "title": "Can cheaper model routing improve agent economics without lowering success?",
+    "description": "Evaluate Bifrost routing with a quality-adjusted cost model, paired trials and clearly stated assumptions before making agent savings claims.",
+    "type": "Analysis",
+    "visual": "QUALITY AND COST",
+    "flow": "Request spend \u2192 Success distribution \u2192 Accepted economics"
+  },
+  "AG20": {
+    "id": "AG20",
+    "slug": "autonomous-agent-retry-cost",
+    "title": "The hidden cost of retry loops in autonomous agents",
+    "description": "Account for autonomous agent retries across requests, tool work and repeated actions using Bifrost telemetry and a task-level cost ledger.",
+    "type": "Analysis",
+    "visual": "RETRY ECONOMICS",
+    "flow": "Attempt \u2192 Retry layer \u2192 Repeated work \u2192 Task total"
+  }
+}
