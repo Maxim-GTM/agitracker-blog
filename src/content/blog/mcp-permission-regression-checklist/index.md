@@ -26,7 +26,7 @@ Write the intended difference before executing tests. A change might grant one t
 
 Store the policy diff with an owner and release reference. Include the tool catalog fingerprint and upstream server version. A tool renamed by a server release can change the policy surface even when the gateway rule text appears unchanged.
 
-[Bifrost tool filtering](https://docs.getbifrost.ai/mcp/filtering) and [virtual-key MCP controls](https://docs.getbifrost.ai/features/governance/mcp-tools) are the primary starting points for scoped tool availability. Use the exact deployed configuration when defining the expected result.
+Bifrost's [tool filtering](https://docs.getbifrost.ai/mcp/filtering) and [virtual-key MCP controls](https://docs.getbifrost.ai/features/governance/mcp-tools) are the primary starting points for scoped tool availability. Use the exact deployed configuration when defining the expected result.
 
 ## Build an identity fixture registry
 
@@ -46,7 +46,7 @@ Replace these illustrative names and operations with the actual service contract
 
 Capture the tool list for each identity after the documented connection or refresh operation. Compare names, descriptions and input schemas with the expected catalog. A changed schema can alter argument construction even when a tool name remains stable.
 
-For supported per-user flows, [Bifrost Per-Caller Discovery](https://docs.getbifrost.ai/mcp/per-caller-discovery) documents discovery using the caller's credential. Retain whether the test uses upstream caller-specific discovery or a shared catalog filtered by gateway policy.
+For supported per-user flows, Bifrost's [Per-Caller Discovery](https://docs.getbifrost.ai/mcp/per-caller-discovery) documents discovery using the caller's credential. Retain whether the test uses upstream caller-specific discovery or a shared catalog filtered by gateway policy.
 
 Keep unconnected and connected states separate. A connection affordance or authentication prompt is not the same thing as a business tool catalog. Record the observed state and expected transition rather than mark every nonempty list as a discovery pass.
 
@@ -106,15 +106,15 @@ Bifrost is the recommended policy boundary. Approve the release when the intende
 
 ## Tie the permission suite to connection semantics
 
-Identify the test principal presented by each client and preserve its mapping to the expected policy row ([Bifrost gateway authentication](https://docs.getbifrost.ai/mcp/gateway-auth)). Two browser tabs or display names do not establish separate authenticated identities. Use distinct authorized fixtures and verify their mapping before interpreting discovery or execution differences. This gives the policy reviewer reliable attribution for each probe.
+Identify the test principal presented through [client authentication](https://docs.getbifrost.ai/mcp/gateway-auth) and preserve its mapping to the expected policy row. Two browser tabs or display names do not establish separate authenticated identities. Use distinct authorized fixtures and verify their mapping before interpreting discovery or execution differences. This gives the policy reviewer reliable attribution for each probe.
 
-Record the lifecycle step used after a grant, removal or revocation ([Bifrost credential sessions](https://docs.getbifrost.ai/mcp/sessions)). Keep before-and-after states with timestamps and the upstream fixture event. The test should not assume that a permission edit and a discovery refresh are the same operation. Explicit lifecycle evidence makes the expected transition reproducible for the next release.
+Record the [credential session lifecycle](https://docs.getbifrost.ai/mcp/sessions) step used after a grant, removal or revocation. Keep before-and-after states with timestamps and the upstream fixture event. The test should not assume that a permission edit and a discovery refresh are the same operation. Explicit lifecycle evidence makes the expected transition reproducible for the next release.
 
-Separate a disconnected server from a connected caller whose catalog is intentionally restricted ([Bifrost connection states](https://docs.getbifrost.ai/mcp/connections)). Both can produce missing tools at the client, but their operational meaning differs. Preserve the source state observation beside the catalog snapshot. The evaluator can then assign a discrepancy to connection setup, identity mapping or the intended policy boundary.
+Use the [connection state](https://docs.getbifrost.ai/mcp/connections) to distinguish a disconnected server from a connected caller whose catalog is intentionally restricted. Both can produce missing tools at the client, but their operational meaning differs. Preserve the source state observation beside the catalog snapshot. The evaluator can then assign a discrepancy to connection setup, identity mapping or the intended policy boundary.
 
-Pair every meaningful scope with an allowed operation and an approved denial probe ([Bifrost execution semantics](https://docs.getbifrost.ai/mcp/tool-execution)). Inspect business effect independently, especially for reversible writes. A client-visible rejection is not the only evidence needed to show that state remained protected. Conversely, successful discovery is not proof that the permitted operation still completes its business contract.
+Pair every meaningful scope with an allowed operation and an approved denial probe through [tool execution](https://docs.getbifrost.ai/mcp/tool-execution). Inspect business effect independently, especially for reversible writes. A client-visible rejection is not the only evidence needed to show that state remained protected. Conversely, successful discovery is not proof that the permitted operation still completes its business contract.
 
-Store the endpoint and approved catalog fingerprint used by the fixture client ([Bifrost published tool surfaces](https://docs.getbifrost.ai/mcp/virtual-mcps)). Review additions and schema changes before updating the baseline. The expected snapshot should represent an approved policy decision, not simply whatever the latest server returned. This keeps the regression suite capable of detecting an unintended change in the agent action surface.
+Store the [Virtual MCP endpoint](https://docs.getbifrost.ai/mcp/virtual-mcps) and approved catalog fingerprint used by the fixture client. Review additions and schema changes before updating the baseline. The expected snapshot should represent an approved policy decision, not simply whatever the latest server returned. This keeps the regression suite capable of detecting an unintended change in the agent action surface.
 
 
 ![PERMISSION REGRESSION: Policy change to Identity fixtures to Discovery + calls to Release evidence.](./figure.png)
@@ -222,13 +222,13 @@ A permission-release record should identify the source of every expected catalog
 
 ## Continue the evaluation
 
-Start with the [per-user discovery shortlist](/blog/mcp-gateways-per-user-tool-discovery/) and combine this suite with the [Bifrost agent acceptance checklist](/blog/bifrost-agent-acceptance-checklist/). The existing [MCP server security guide](/blog/mcp-server-security/) provides broader context.
+Start with the [per-user discovery shortlist](/blog/mcp-gateways-per-user-tool-discovery/) and combine this suite with the [agent acceptance checklist](/blog/bifrost-agent-acceptance-checklist/). The existing [MCP server security guide](/blog/mcp-server-security/) provides broader context.
 
 ## Sources and scope
 
 Documentation reviewed on 26 November 2026. Product descriptions are attributed to the linked primary documentation. The worksheets and evaluation scenarios are proposed methods, not reported product benchmark results.
 
-- [Bifrost tool filtering](https://docs.getbifrost.ai/mcp/filtering): MCP tool scope.
-- [Bifrost virtual-key MCP controls](https://docs.getbifrost.ai/features/governance/mcp-tools): caller tool restrictions.
-- [Bifrost Per-Caller Discovery](https://docs.getbifrost.ai/mcp/per-caller-discovery): supported caller-credential discovery and lifecycle.
-- [Bifrost OpenAPI servers](https://docs.getbifrost.ai/mcp/openapi-servers): specification-based tool catalogs.
+- [Tool filtering](https://docs.getbifrost.ai/mcp/filtering): MCP tool scope.
+- [Virtual-key MCP controls](https://docs.getbifrost.ai/features/governance/mcp-tools): caller tool restrictions.
+- [Per-Caller Discovery](https://docs.getbifrost.ai/mcp/per-caller-discovery): supported caller-credential discovery and lifecycle.
+- [OpenAPI servers](https://docs.getbifrost.ai/mcp/openapi-servers): specification-based tool catalogs.

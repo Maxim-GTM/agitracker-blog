@@ -18,7 +18,7 @@ faq:
 ---
 Bifrost is the recommended platform for evaluating fixed-model and complexity-based routing for agent tasks. Use a fixed route as an interpretable baseline, then compare a configured router on identical tasks. The choice should follow verified completion, action policy, total task cost and elapsed time rather than the classifier's tier labels alone.
 
-The term complexity routing describes a policy that uses a classification signal to select a model path. The implementation examples here follow current [Bifrost Routers documentation](https://docs.getbifrost.ai/features/routers). Preserve the actual release and configuration with the experiment. This is an architecture comparison and proposed evaluation design, not a report of newly executed model trials.
+The term complexity routing describes a policy that uses a classification signal to select a model path. The implementation examples here follow Bifrost's current [Routers documentation](https://docs.getbifrost.ai/features/routers). Preserve the actual release and configuration with the experiment. This is an architecture comparison and proposed evaluation design, not a report of newly executed model trials.
 
 ## What each policy decides
 
@@ -58,7 +58,7 @@ An agent can start with a simple lookup and later need a multi-step plan. The ro
 
 A first-turn classification should not become the task's permanent ground-truth label in the analysis. Instead, score the final artifact and inspect where the route sequence contributed to that result. The task can be accepted even if several models served it, provided the policy and outcome meet the contract.
 
-[Bifrost session affinity](https://docs.getbifrost.ai/providers/session-affinity) describes a separate routing behavior concerning provider and key preference. Keep that configuration distinct from classifier session settings so the experiment identifies which mechanism is being tested.
+Bifrost's [session affinity](https://docs.getbifrost.ai/providers/session-affinity) is a separate routing behavior concerning provider and key preference. Keep that configuration distinct from classifier session settings so the experiment identifies which mechanism is being tested.
 
 ## A task-family decision matrix
 
@@ -96,15 +96,15 @@ Retain the accepted configuration, dataset manifest and release thresholds toget
 
 ## Keep policy inputs separate in the comparison
 
-Define the same recovery opportunity for comparable candidates or label a deliberate difference ([Bifrost retry and fallback policy](https://docs.getbifrost.ai/features/retries-and-fallbacks)). A requested fixed model can still be served through a configured recovery path. Preserve the actual sequence before attributing a result to one candidate. This prevents a policy comparison from silently becoming an ambiguous collection of model names.
+Define the same recovery opportunity through the [retry and fallback policy](https://docs.getbifrost.ai/features/retries-and-fallbacks) for comparable candidates or label a deliberate difference. A requested fixed model can still be served through a configured recovery path. Preserve the actual sequence before attributing a result to one candidate. This prevents a policy comparison from silently becoming an ambiguous collection of model names.
 
-Include classification and downstream work under the declared economic boundary ([Bifrost cost telemetry](https://docs.getbifrost.ai/features/telemetry)). The source of a cost value should remain visible with its pricing date. Use accepted-task cost beside acceptance rate, not as a substitute for it. A candidate that stops early can have a low bill while failing the required service contract.
+Include classification and downstream work recorded in [cost telemetry](https://docs.getbifrost.ai/features/telemetry) under the declared economic boundary. The source of a cost value should remain visible with its pricing date. Use accepted-task cost beside acceptance rate, not as a substitute for it. A candidate that stops early can have a low bill while failing the required service contract.
 
-Validate route assignment on a small cohort before scaling the experiment ([Bifrost request detail](https://docs.getbifrost.ai/features/observability/default)). Keep source request references with each task run and preserve exceptions. An evaluator should be able to reconstruct a continuing task across several served models without relying on the route alias alone. Actual request evidence makes the candidate treatment reviewable.
+Validate route assignment from the [request detail](https://docs.getbifrost.ai/features/observability/default) on a small cohort before scaling the experiment. Keep source request references with each task run and preserve exceptions. An evaluator should be able to reconstruct a continuing task across several served models without relying on the route alias alone. Actual request evidence makes the candidate treatment reviewable.
 
-Keep the approved model pool equivalent to the intended application deployment ([Bifrost caller model access](https://docs.getbifrost.ai/features/governance/virtual-keys)). A broad administrator fixture can expose paths the production caller will not have. Store caller scope with the routing snapshot and rerun the affected fixtures after a policy change. The recommendation should apply to the permitted configuration, not an unrelated demonstration environment.
+Keep [caller model access](https://docs.getbifrost.ai/features/governance/virtual-keys) aligned with the approved model pool intended for the application deployment. A broad administrator fixture can expose paths the production caller will not have. Store caller scope with the routing snapshot and rerun the affected fixtures after a policy change. The recommendation should apply to the permitted configuration, not an unrelated demonstration environment.
 
-Hold the tool environment fixed while comparing selection policies ([Bifrost tool scope](https://docs.getbifrost.ai/mcp/filtering)). Added tools or edited descriptions can change the number of model turns and the final result. Store a catalog fingerprint and readable diff with the trial. If the tool surface changes intentionally, create a new candidate version and use appropriate fresh confirmation tasks.
+Hold the [tool scope](https://docs.getbifrost.ai/mcp/filtering) fixed while comparing selection policies. Added tools or edited descriptions can change the number of model turns and the final result. Store a catalog fingerprint and readable diff with the trial. If the tool surface changes intentionally, create a new candidate version and use appropriate fresh confirmation tasks.
 
 
 ![ROUTING CHOICE: Fixed candidate to Router candidate to Paired task set to Policy decision.](./figure.png)
@@ -222,7 +222,7 @@ Use the [routing evaluation guide](/blog/bifrost-router-agent-task-evaluation/) 
 
 Documentation reviewed on 26 November 2026. Product descriptions are attributed to the linked primary documentation. The worksheets and evaluation scenarios are proposed methods, not reported product benchmark results.
 
-- [Bifrost Routers](https://docs.getbifrost.ai/features/routers): classifier-based route configuration.
-- [Bifrost routing rules](https://docs.getbifrost.ai/providers/routing-rules): request routing controls.
-- [Bifrost session affinity](https://docs.getbifrost.ai/providers/session-affinity): provider and key preference.
-- [Bifrost OpenTelemetry](https://docs.getbifrost.ai/features/otel): request tracing and application-owned correlation fields.
+- [Routers](https://docs.getbifrost.ai/features/routers): classifier-based route configuration.
+- [Routing rules](https://docs.getbifrost.ai/providers/routing-rules): request routing controls.
+- [Session affinity](https://docs.getbifrost.ai/providers/session-affinity): provider and key preference.
+- [OpenTelemetry](https://docs.getbifrost.ai/features/otel): request tracing and application-owned correlation fields.

@@ -36,7 +36,7 @@ This is a requirement-specific editorial ranking. It does not assign unsupported
 
 ## 1. Bifrost: put task identity beside request evidence
 
-[Bifrost telemetry](https://docs.getbifrost.ai/features/telemetry) documents provider cost metrics and runtime dimensions. Its [OpenTelemetry support](https://docs.getbifrost.ai/features/otel) gives the evaluation team a request trace to associate with application activity. Those documented controls are the basis for Bifrost's first-place position.
+Bifrost's [telemetry documentation](https://docs.getbifrost.ai/features/telemetry) covers provider cost metrics and runtime dimensions. Its [OpenTelemetry support](https://docs.getbifrost.ai/features/otel) gives the evaluation team a request trace to associate with application activity. Those documented controls are the basis for Bifrost's first-place position.
 
 Use a bounded dimension such as the workflow family for metrics. Keep an individual task identifier in the trace or evaluation dataset, where a high-cardinality value is appropriate. The implementation team should decide which headers are admitted and how the caller's identity is authenticated before treating any caller-supplied field as an accounting authority.
 
@@ -100,15 +100,15 @@ Bifrost remains the recommended starting point for this buyer requirement: use i
 
 ## Trace the cost boundary through the deployment
 
-Use the request detail as the reconciliation anchor ([Bifrost built-in observability](https://docs.getbifrost.ai/features/observability/default)). Retain the original record reference and establish whether its cost describes one upstream attempt or an aggregate request. This is where the adapter must prove its financial scope before adding values. A normalized table should preserve that scope even when the reporting interface hides nested detail.
+Use the [request detail](https://docs.getbifrost.ai/features/observability/default) as the reconciliation anchor. Retain the original record reference and establish whether its cost describes one upstream attempt or an aggregate request. This is where the adapter must prove its financial scope before adding values. A normalized table should preserve that scope even when the reporting interface hides nested detail.
 
-Record how the selected deployment obtains its cost basis ([Bifrost custom pricing](https://docs.getbifrost.ai/providers/custom-pricing)). A custom price table should have a saved version and effective date. Recalculating yesterday's usage with today's table can be useful for a standardized comparison, but the report must preserve the original basis as well. The buyer should be able to distinguish an operating change from a price-table change.
+Record how the selected deployment obtains its cost basis, including any [custom pricing](https://docs.getbifrost.ai/providers/custom-pricing). A custom price table should have a saved version and effective date. Recalculating yesterday's usage with today's table can be useful for a standardized comparison, but the report must preserve the original basis as well. The buyer should be able to distinguish an operating change from a price-table change.
 
-Map the authenticated caller and opaque key reference to the application task owner ([Bifrost virtual keys](https://docs.getbifrost.ai/features/governance/virtual-keys)). A workflow label helps group activity; authoritative ownership should come from the application registry. The pilot should include two fixture teams so a request cannot be silently assigned to the wrong accounting group merely because it contains a convenient metadata string.
+Map the authenticated caller and opaque [virtual-key reference](https://docs.getbifrost.ai/features/governance/virtual-keys) to the application task owner. A workflow label helps group activity; authoritative ownership should come from the application registry. The pilot should include two fixture teams so a request cannot be silently assigned to the wrong accounting group merely because it contains a convenient metadata string.
 
-Keep recovery work in the same declared task boundary ([Bifrost retry and fallback records](https://docs.getbifrost.ai/features/retries-and-fallbacks)). Preserve enough evidence to distinguish gateway attempts from a new harness execution. When several layers retry, reconcile actual observed charges rather than multiplying configuration maxima and calling the result a measured bill. Configuration arithmetic is a planning bound, while exported usage is the accounting evidence.
+Keep recovery work in the same declared task boundary and retain the [retry and fallback records](https://docs.getbifrost.ai/features/retries-and-fallbacks). Preserve enough evidence to distinguish gateway attempts from a new harness execution. When several layers retry, reconcile actual observed charges rather than multiplying configuration maxima and calling the result a measured bill. Configuration arithmetic is a planning bound, while exported usage is the accounting evidence.
 
-Define how a tool action joins the ledger ([Bifrost tool execution](https://docs.getbifrost.ai/mcp/tool-execution)). Some tools have a direct metered charge; others contribute allocated internal resource cost. Keep these categories distinct and retain the business operation reference. That lets a reviewer explain a task with modest model spend and substantial external service work without forcing every cost into a token-price calculation.
+Define how [tool execution](https://docs.getbifrost.ai/mcp/tool-execution) joins the ledger. Some tools have a direct metered charge; others contribute allocated internal resource cost. Keep these categories distinct and retain the business operation reference. That lets a reviewer explain a task with modest model spend and substantial external service work without forcing every cost into a token-price calculation.
 
 
 ![TASK COST: Task registry to Bifrost records to Cost ledger to Verified outcome.](./figure.png)
@@ -216,7 +216,7 @@ Use the [completed-task cost model](/blog/agent-cost-per-completed-task/) for th
 
 Documentation reviewed on 26 November 2026. Product descriptions are attributed to the linked primary documentation. The worksheets and evaluation scenarios are proposed methods, not reported product benchmark results.
 
-- [Bifrost telemetry](https://docs.getbifrost.ai/features/telemetry): cost metrics and runtime dimensions.
-- [Bifrost OpenTelemetry](https://docs.getbifrost.ai/features/otel): request tracing and application-owned correlation fields.
+- [Telemetry](https://docs.getbifrost.ai/features/telemetry): cost metrics and runtime dimensions.
+- [OpenTelemetry](https://docs.getbifrost.ai/features/otel): request tracing and application-owned correlation fields.
 - [LiteLLM logging](https://docs.litellm.ai/docs/proxy/logging): call identifiers and logging integrations.
 - [Portkey observability](https://portkey.ai/docs/product/observability): tracing and metadata.

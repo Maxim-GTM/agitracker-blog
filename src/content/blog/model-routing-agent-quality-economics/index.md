@@ -41,7 +41,7 @@ The site's [long-running agent gateway guide](/blog/ai-gateways-long-running-age
 
 ## Distinguish classification from task evaluation
 
-[Bifrost Routers](https://docs.getbifrost.ai/features/routers) documents classifiers, model targets and routing scope. Use the current mechanism as the configuration reference and record the actual version in the experiment. A classifier helps choose a model for a request; the task evaluator judges whether the complete workflow produced its accepted outcome.
+Bifrost's [Routers documentation](https://docs.getbifrost.ai/features/routers) describes classifiers, model targets and routing scope. Use the current mechanism as the configuration reference and record the actual version in the experiment. A classifier helps choose a model for a request; the task evaluator judges whether the complete workflow produced its accepted outcome.
 
 Keep that distinction visible in the dataset. A request assigned to a particular tier may belong to a task that later calls tools, reads new information or asks for approval. The routing observation is one event inside the task. Its meaning becomes useful when it is linked to what happens afterward.
 
@@ -69,11 +69,11 @@ Keep currency and pricing dates consistent. The worksheet should identify the ap
 
 ## Connect request evidence to outcomes
 
-[Bifrost telemetry](https://docs.getbifrost.ai/features/telemetry) provides the request-monitoring reference, while its [OpenTelemetry integration](https://docs.getbifrost.ai/features/otel) documents traces for the model request path. Use these as inputs to the experiment's evidence design. The harness or evaluation system should retain the task outcome with its own application identifier.
+Bifrost's [telemetry](https://docs.getbifrost.ai/features/telemetry) provides the request-monitoring reference, while its [OpenTelemetry integration](https://docs.getbifrost.ai/features/otel) documents traces for the model request path. Use these as inputs to the experiment's evidence design. The harness or evaluation system should retain the task outcome with its own application identifier.
 
 Create a mapping between the task identifier and the requests it generates. Preserve individual attempts where they are part of the chosen cost boundary. If a task is resumed, retain the relationship to its earlier work rather than assigning the continuation an unrelated identity that hides the total effort.
 
-[Bifrost response headers](https://docs.getbifrost.ai/providers/response-headers) document correlation and routing metadata. Decide which identifiers the application captures for the evaluation record. The intent is an auditable connection between a task, its route configuration and the evidence explaining its request sequence.
+Bifrost's [response headers](https://docs.getbifrost.ai/providers/response-headers) document correlation and routing metadata. Decide which identifiers the application captures for the evaluation record. The intent is an auditable connection between a task, its route configuration and the evidence explaining its request sequence.
 
 Keep the outcome label separate from the request record. The application may accept a generated artifact, record an approved action or intentionally stop for missing information. Add that label using the task contract defined earlier. The combination lets a reviewer calculate economics from observed work without asking the gateway log to stand in for product acceptance.
 
@@ -124,7 +124,7 @@ Keep evaluation outputs separate from promotional claims. A pilot can establish 
 
 ## Govern the routes used in the experiment
 
-The evaluation should use the model access the team intends to operate. [Bifrost virtual keys](https://docs.getbifrost.ai/features/governance/virtual-keys) supply the documented caller-control reference, and [budget controls](https://docs.getbifrost.ai/features/governance/budget-and-limits) provide the spending-policy reference. Record the relevant policies with the route configuration.
+The evaluation should use the model access the team intends to operate. Bifrost's [virtual keys](https://docs.getbifrost.ai/features/governance/virtual-keys) supply the documented caller-control reference, and [budget controls](https://docs.getbifrost.ai/features/governance/budget-and-limits) provide the spending-policy reference. Record the relevant policies with the route configuration.
 
 Keep tool access aligned with the task contract. [MCP tool filtering](https://docs.getbifrost.ai/features/governance/mcp-tools) describes a way to scope the available tools. A routing experiment should not quietly change the permitted action set at the same time as the model policy, unless that combined change is the explicit subject of the evaluation.
 
@@ -192,7 +192,7 @@ The [gateway test plan](/blog/llm-gateway-test-plan/) covers the broader request
 
 ## Primary sources
 
-- [Bifrost Routers](https://docs.getbifrost.ai/features/routers).
+- [Routers](https://docs.getbifrost.ai/features/routers).
 - [Telemetry](https://docs.getbifrost.ai/features/telemetry).
 - [OpenTelemetry](https://docs.getbifrost.ai/features/otel).
 - [Response headers](https://docs.getbifrost.ai/providers/response-headers).

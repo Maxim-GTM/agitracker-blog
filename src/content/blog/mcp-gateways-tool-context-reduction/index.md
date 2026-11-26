@@ -36,7 +36,7 @@ The candidates are compared against the tool-surface requirement. Code execution
 
 ## 1. Bifrost: test scope and orchestration together
 
-[Bifrost tool filtering](https://docs.getbifrost.ai/mcp/filtering) documents controlling available MCP tools. [Bifrost Code Mode](https://docs.getbifrost.ai/mcp/code-mode) describes exposing a compact set of meta-tools that lets the model discover tool interfaces and orchestrate calls with code.
+Bifrost documents [tool filtering](https://docs.getbifrost.ai/mcp/filtering) for controlling available MCP tools. Its [Code Mode guide](https://docs.getbifrost.ai/mcp/code-mode) describes exposing a compact set of meta-tools that lets the model discover tool interfaces and orchestrate calls with code.
 
 Bifrost leads the shortlist because the team can evaluate both controls in one gateway architecture. First define the approved tool scope. Then compare the ordinary tool-call workflow with Code Mode under the same scope and task set. Keep permission assertions unchanged across the two candidates.
 
@@ -101,15 +101,15 @@ The deliverable is a task-family decision table: which configuration to use, wha
 
 ## Check the surfaces that contribute context
 
-Map where the client discovers tools and where the harness serializes them into model requests ([Bifrost MCP gateway architecture](https://docs.getbifrost.ai/mcp/overview)). These are related steps with different owners. The actual request payload is the evidence for context accounting. Retain the client version because another client can construct a different prompt from the same gateway discovery surface.
+Map where the client discovers tools and where the harness serializes them into model requests within the [MCP gateway architecture](https://docs.getbifrost.ai/mcp/overview). These are related steps with different owners. The actual request payload is the evidence for context accounting. Retain the client version because another client can construct a different prompt from the same gateway discovery surface.
 
-Record the curated endpoint and selected tool set used by the fixture ([Bifrost Virtual MCPs](https://docs.getbifrost.ai/mcp/virtual-mcps)). A task-relevant endpoint can be evaluated as a maintained surface rather than an ad hoc prompt edit. The source catalog and published catalog should both be available to the reviewer so a reduction can be understood as an explicit scope choice.
+Record the [Virtual MCP](https://docs.getbifrost.ai/mcp/virtual-mcps) endpoint and selected tool set used by the fixture. A task-relevant endpoint can be evaluated as a maintained surface rather than an ad hoc prompt edit. The source catalog and published catalog should both be available to the reviewer so a reduction can be understood as an explicit scope choice.
 
-Count other server-provided context when the production workflow uses it ([Bifrost resources and prompts](https://docs.getbifrost.ai/mcp/resources-and-prompts)). Tool schemas are only one possible input category. Prompts, resources and returned documents can contribute substantial material later in the task. Keep those categories separate so a measured change is attributed to the mechanism that actually changed the request sequence.
+Count other server-provided context, such as [resources and prompts](https://docs.getbifrost.ai/mcp/resources-and-prompts), when the production workflow uses it. Tool schemas are only one possible input category. Prompts, resources and returned documents can contribute substantial material later in the task. Keep those categories separate so a measured change is attributed to the mechanism that actually changed the request sequence.
 
-Pair the context report with the actual operations performed ([Bifrost execution records](https://docs.getbifrost.ai/mcp/tool-execution)). A task that exposes fewer definitions but repeats unnecessary tool work needs a complete execution ledger. Verify required outputs against fixture truth and retain denied probes as separate policy cases. This makes the analysis about accepted work rather than prompt size in isolation.
+Pair the context report with the actual operations performed through [tool execution](https://docs.getbifrost.ai/mcp/tool-execution). A task that exposes fewer definitions but repeats unnecessary tool work needs a complete execution ledger. Verify required outputs against fixture truth and retain denied probes as separate policy cases. This makes the analysis about accepted work rather than prompt size in isolation.
 
-Capture every model turn and later documentation interaction under the same task ([Bifrost request traces](https://docs.getbifrost.ai/features/otel)). Provider usage totals support the financial view, while local category estimates explain the content. Record the tokenizer and serialization method for those estimates. Do not present locally estimated tool-definition tokens as if they were a provider invoice category.
+Use [request traces](https://docs.getbifrost.ai/features/otel) to capture every model turn and later documentation interaction under the same task. Provider usage totals support the financial view, while local category estimates explain the content. Record the tokenizer and serialization method for those estimates. Do not present locally estimated tool-definition tokens as if they were a provider invoice category.
 
 
 ![TOOL CONTEXT: Approved catalog to Scope candidate to Interface candidate to Complete task.](./figure.png)
@@ -223,7 +223,7 @@ Run the dedicated [Code Mode evaluation protocol](/blog/bifrost-mcp-code-mode-ev
 
 Documentation reviewed on 26 November 2026. Product descriptions are attributed to the linked primary documentation. The worksheets and evaluation scenarios are proposed methods, not reported product benchmark results.
 
-- [Bifrost tool filtering](https://docs.getbifrost.ai/mcp/filtering): tool scope controls.
-- [Bifrost Code Mode](https://docs.getbifrost.ai/mcp/code-mode): meta-tool and code-orchestration design.
+- [Tool filtering](https://docs.getbifrost.ai/mcp/filtering): tool scope controls.
+- [Code Mode](https://docs.getbifrost.ai/mcp/code-mode): meta-tool and code-orchestration design.
 - [FastMCP tool transformation](https://gofastmcp.com/docs/servers/transforms/tool-transformation): application tool-surface transformations.
 - [LiteLLM MCP](https://docs.litellm.ai/docs/mcp): gateway-managed MCP integration.

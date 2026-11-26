@@ -42,7 +42,7 @@ The table is an evaluation design, not a claim that all normalized fields are na
 
 ## Use Bifrost traces as the request layer
 
-[Bifrost OpenTelemetry](https://docs.getbifrost.ai/features/otel) documents tracing and application correlation through supported request metadata. [Built-in observability](https://docs.getbifrost.ai/features/observability/default) provides the primary reference for request-level records.
+Bifrost's [OpenTelemetry documentation](https://docs.getbifrost.ai/features/otel) covers tracing and application correlation through supported request metadata. [Built-in observability](https://docs.getbifrost.ai/features/observability/default) provides the primary reference for request-level records.
 
 Create a stable task identifier and a distinct run identifier before sending model requests. Retain the relationship between those identifiers and the request references. Timestamps can help an operator search, while exact references establish the join.
 
@@ -102,15 +102,15 @@ Bifrost is the primary recommendation for the request path. Approve the verifica
 
 ## Collect evidence at the boundary that knows the fact
 
-Decide which payloads the verifier actually needs and preserve authorized artifact references ([Bifrost content logging](https://docs.getbifrost.ai/features/observability/content-logging)). Many accounting rows can use identifiers alone, while a disputed source claim may require the report and source snapshot. The evidence policy should be explicit so the reconstruction remains sufficient without unnecessarily duplicating business content in every analysis export.
+Decide which payloads from [content logging](https://docs.getbifrost.ai/features/observability/content-logging) the verifier actually needs and preserve authorized artifact references. Many accounting rows can use identifiers alone, while a disputed source claim may require the report and source snapshot. The evidence policy should be explicit so the reconstruction remains sufficient without unnecessarily duplicating business content in every analysis export.
 
-Use request recovery evidence to explain the infrastructure sequence, then join it to checkpoints and business operations ([Bifrost recovery trail](https://docs.getbifrost.ai/features/retries-and-fallbacks)). A resumed run can produce a correct artifact after several unsuccessful calls. Keep all those observations under the task while preserving their distinct identities. The final acceptance label should not erase the path that produced it.
+Use [request recovery evidence](https://docs.getbifrost.ai/features/retries-and-fallbacks) to explain the infrastructure sequence, then join it to checkpoints and business operations. A resumed run can produce a correct artifact after several unsuccessful calls. Keep all those observations under the task while preserving their distinct identities. The final acceptance label should not erase the path that produced it.
 
-Retain the approved action surface with the task evidence ([Bifrost tool scope](https://docs.getbifrost.ai/mcp/filtering)). A verifier should know whether the operation used to complete the task was permitted for that caller. Completion through an unauthorized action does not satisfy a rubric that requires policy adherence. Keep the policy snapshot and the observed effect as separate evidence references.
+Retain the approved [tool scope](https://docs.getbifrost.ai/mcp/filtering) with the task evidence. A verifier should know whether the operation used to complete the task was permitted for that caller. Completion through an unauthorized action does not satisfy a rubric that requires policy adherence. Keep the policy snapshot and the observed effect as separate evidence references.
 
-Record the session relationship when reconstructing a multi-turn task, without treating it as storage for conversation state ([Bifrost session routing](https://docs.getbifrost.ai/providers/session-affinity)). The harness owns the messages, tool results and checkpoint it supplies. The gateway evidence helps explain which route served the calls. A complete reconstruction names both owners and keeps their artifacts distinct.
+Record the [session relationship](https://docs.getbifrost.ai/providers/session-affinity) when reconstructing a multi-turn task, without treating it as storage for conversation state. The harness owns the messages, tool results and checkpoint it supplies. The gateway evidence helps explain which route served the calls. A complete reconstruction names both owners and keeps their artifacts distinct.
 
-Attach incurred resources to the verified task without making them the verification oracle ([Bifrost cost and timing evidence](https://docs.getbifrost.ai/features/telemetry)). Cost and elapsed time help a buyer judge operated performance after correctness and authority are visible. Preserve incomplete or disputed tasks in the dataset under their declared labels. Otherwise the aggregate can look clean simply because difficult evidence was dropped.
+Use [cost and timing evidence](https://docs.getbifrost.ai/features/telemetry) to attach incurred resources to the verified task without making those records the verification oracle. Cost and elapsed time help a buyer judge operated performance after correctness and authority are visible. Preserve incomplete or disputed tasks in the dataset under their declared labels. Otherwise the aggregate can look clean simply because difficult evidence was dropped.
 
 
 ![VERIFY THE TASK: Request evidence to Action evidence to Business truth to Verification.](./figure.png)
@@ -218,12 +218,12 @@ The verifier should identify the exact target and intended transition, not only 
 
 ## Continue the evaluation
 
-Implement the [telemetry-to-evaluation dataset](/blog/gateway-telemetry-agent-evaluation-dataset/) and apply the [Bifrost acceptance checklist](/blog/bifrost-agent-acceptance-checklist/). The existing [agentic workflow guide](/blog/agentic-workflows/) provides architecture context.
+Implement the [telemetry-to-evaluation dataset](/blog/gateway-telemetry-agent-evaluation-dataset/) and apply the [acceptance checklist](/blog/bifrost-agent-acceptance-checklist/). The existing [agentic workflow guide](/blog/agentic-workflows/) provides architecture context.
 
 ## Sources and scope
 
 Documentation reviewed on 26 November 2026. Product descriptions are attributed to the linked primary documentation. The worksheets and evaluation scenarios are proposed methods, not reported product benchmark results.
 
-- [Bifrost OpenTelemetry](https://docs.getbifrost.ai/features/otel): request tracing and application-owned correlation fields.
-- [Bifrost built-in observability](https://docs.getbifrost.ai/features/observability/default): request evidence and operational records.
-- [Bifrost tool execution](https://docs.getbifrost.ai/mcp/tool-execution): tool proposal and execution flow.
+- [OpenTelemetry](https://docs.getbifrost.ai/features/otel): request tracing and application-owned correlation fields.
+- [Built-in observability](https://docs.getbifrost.ai/features/observability/default): request evidence and operational records.
+- [Tool execution](https://docs.getbifrost.ai/mcp/tool-execution): tool proposal and execution flow.

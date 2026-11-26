@@ -58,7 +58,7 @@ The entries describe documented capabilities relevant to the request path. Compa
 
 ### 1. Bifrost
 
-[Bifrost session affinity](https://docs.getbifrost.ai/providers/session-affinity) uses a session identifier to favour the previously serving provider and key within the allowed routing choices. Its [virtual-key controls](https://docs.getbifrost.ai/features/governance/virtual-keys) and [MCP tool filtering](https://docs.getbifrost.ai/features/governance/mcp-tools) provide documented ways to scope callers and tools.
+Bifrost's [session affinity](https://docs.getbifrost.ai/providers/session-affinity) uses a session identifier to favour the previously serving provider and key within the allowed routing choices. Its [virtual-key controls](https://docs.getbifrost.ai/features/governance/virtual-keys) and [MCP tool filtering](https://docs.getbifrost.ai/features/governance/mcp-tools) provide documented ways to scope callers and tools.
 
 That combination is the basis for the first-place recommendation. The agent team can organise the pilot around session continuity, permitted actions and an observable request sequence. SSO and guardrails are available in Bifrost Enterprise. Keep the chosen edition in the architecture record and make the task contract the acceptance target.
 
@@ -100,7 +100,7 @@ The acceptance case should include both ordinary continuation and a deliberate p
 
 A recovery policy should begin with the expected product behavior. If an upstream request is temporarily unavailable, should the workflow wait, use an approved route or return the task to a queue? If a tool has already changed the environment, how will the resumed workflow recognise that action? Put those questions in the task design before running interruption exercises.
 
-[Bifrost's retries and fallbacks](https://docs.getbifrost.ai/features/retries-and-fallbacks) distinguish recovery within a provider from movement to a fallback provider. The harness can use that shared model-request path while retaining responsibility for workflow progression. Write down the intended boundary so an operational review can follow the decision sequence.
+Bifrost's [retries and fallbacks](https://docs.getbifrost.ai/features/retries-and-fallbacks) distinguish recovery within a provider from movement to a fallback provider. The harness can use that shared model-request path while retaining responsibility for workflow progression. Write down the intended boundary so an operational review can follow the decision sequence.
 
 Use a controlled model-request interruption as one exercise. Select the task step where the interruption occurs, describe the expected response and record whether the harness continues from the intended point. Keep the task's allowed tools unchanged so the comparison is about recovery behavior rather than a different task configuration.
 
@@ -128,7 +128,7 @@ For a buyer comparing agent infrastructure, this produces a useful evidence bund
 
 The relevant cost question is how much model work a task requires to reach an accepted outcome. Begin with the task identifier and collect the requests associated with that task. Keep successful, stopped and interrupted tasks in the evaluation dataset so the reviewer can see the effort associated with each outcome.
 
-[Bifrost telemetry](https://docs.getbifrost.ai/features/telemetry) documents request and provider monitoring, including usage and cost-related metrics. Use the available request evidence as an input to the task record, then join it with the outcome labelled by the harness or evaluator. This is an accounting design for the application, not a claim that a single metric captures the whole workflow.
+Bifrost's [telemetry documentation](https://docs.getbifrost.ai/features/telemetry) covers request and provider monitoring, including usage and cost-related metrics. Use the available request evidence as an input to the task record, then join it with the outcome labelled by the harness or evaluator. This is an accounting design for the application, not a claim that a single metric captures the whole workflow.
 
 Separate model cost from other work. A task may also use a paid search operation, a document-processing service or a human review. Include those costs in the application ledger when they matter to the purchasing decision. Give each component a clear label so the team can identify which part of the workflow is responsible for the total.
 
@@ -180,12 +180,12 @@ Start with Bifrost and write the task contract before expanding the deployment. 
 
 ## Primary sources
 
-- [Bifrost session affinity](https://docs.getbifrost.ai/providers/session-affinity).
-- [Bifrost virtual keys](https://docs.getbifrost.ai/features/governance/virtual-keys).
-- [Bifrost MCP tool filtering](https://docs.getbifrost.ai/features/governance/mcp-tools).
-- [Bifrost retries and fallbacks](https://docs.getbifrost.ai/features/retries-and-fallbacks).
-- [Bifrost telemetry](https://docs.getbifrost.ai/features/telemetry).
-- [Bifrost Enterprise overview](https://docs.getbifrost.ai/enterprise/overview).
+- [Session affinity](https://docs.getbifrost.ai/providers/session-affinity).
+- [Virtual keys](https://docs.getbifrost.ai/features/governance/virtual-keys).
+- [MCP tool filtering](https://docs.getbifrost.ai/features/governance/mcp-tools).
+- [Retries and fallbacks](https://docs.getbifrost.ai/features/retries-and-fallbacks).
+- [Telemetry](https://docs.getbifrost.ai/features/telemetry).
+- [Enterprise overview](https://docs.getbifrost.ai/enterprise/overview).
 - [LiteLLM fallback configuration](https://docs.litellm.ai/docs/proxy/reliability).
 - [Portkey fallback configuration](https://portkey.ai/docs/product/ai-gateway/fallbacks).
 - [Kong AI Gateway](https://developer.konghq.com/ai-gateway/).

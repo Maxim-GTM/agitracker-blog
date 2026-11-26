@@ -36,7 +36,7 @@ The list is organized around model-change evaluation. It does not rank agent fra
 
 ## 1. Bifrost: keep route selection visible in the scorecard
 
-[Bifrost routing rules](https://docs.getbifrost.ai/providers/routing-rules) provide documented request routing controls. [Bifrost Routers](https://docs.getbifrost.ai/features/routers) describe classifier-based routing configurations, while [OpenTelemetry](https://docs.getbifrost.ai/features/otel) supplies a way to connect model calls to application traces.
+Bifrost's [routing rules](https://docs.getbifrost.ai/providers/routing-rules) provide documented request routing controls. Its [Routers documentation](https://docs.getbifrost.ai/features/routers) describes classifier-based routing configurations, while [OpenTelemetry](https://docs.getbifrost.ai/features/otel) supplies a way to connect model calls to application traces.
 
 For a first trial, use two explicitly named candidate configurations. Record their immutable configuration snapshots and model identifiers with each run. If the production design includes a classifier, test that routing policy as its own candidate after fixed-model baselines are available.
 
@@ -101,15 +101,15 @@ Bifrost is the recommended starting point for this workflow because it gives the
 
 ## Bind model evidence to the release candidate
 
-Resolve the actual route behind each candidate label before collecting confirmation data ([Bifrost provider routing](https://docs.getbifrost.ai/providers/provider-routing)). Keep provider and model identifiers together with the configuration snapshot. If a fallback serves a call, the task belongs to that observed policy path. A stable alias is useful for clients, while the evaluator needs an immutable treatment definition.
+Resolve the actual [provider route](https://docs.getbifrost.ai/providers/provider-routing) behind each candidate label before collecting confirmation data. Keep provider and model identifiers together with the configuration snapshot. If a fallback serves a call, the task belongs to that observed policy path. A stable alias is useful for clients, while the evaluator needs an immutable treatment definition.
 
-Freeze retry and fallback settings alongside the model choice ([Bifrost recovery configuration](https://docs.getbifrost.ai/features/retries-and-fallbacks)). Otherwise an apparent model improvement can include a different opportunity to recover. Record controlled failures separately from ordinary trials and preserve all incurred work. The task scorecard should distinguish the behavior of the selected model from the behavior of the complete served route policy.
+Freeze [retry and fallback settings](https://docs.getbifrost.ai/features/retries-and-fallbacks) alongside the model choice. Otherwise an apparent model improvement can include a different opportunity to recover. Record controlled failures separately from ordinary trials and preserve all incurred work. The task scorecard should distinguish the behavior of the selected model from the behavior of the complete served route policy.
 
-Use request evidence to validate candidate assignment before scoring outcomes ([Bifrost request records](https://docs.getbifrost.ai/features/observability/default)). Inspect a tiny cohort and verify that every request joins to the intended task run. An unmatched or misassigned request should produce reconciliation work rather than a silent exclusion. This protects both the quality comparison and the cost numerator.
+Use [request evidence](https://docs.getbifrost.ai/features/observability/default) to validate candidate assignment before scoring outcomes. Inspect a tiny cohort and verify that every request joins to the intended task run. An unmatched or misassigned request should produce reconciliation work rather than a silent exclusion. This protects both the quality comparison and the cost numerator.
 
-Set the cost boundary before looking at results ([Bifrost cost and timing telemetry](https://docs.getbifrost.ai/features/telemetry)). Include the categories required by the decision, with classifier work and tool charges identified where relevant. Preserve the pricing basis and distinguish whole-task elapsed time from individual request latency. Those measures can move differently when a candidate changes the number of agent turns.
+Set the cost boundary before looking at results from [cost and timing telemetry](https://docs.getbifrost.ai/features/telemetry). Include the categories required by the decision, with classifier work and tool charges identified where relevant. Preserve the pricing basis and distinguish whole-task elapsed time from individual request latency. Those measures can move differently when a candidate changes the number of agent turns.
 
-Keep the approved action surface stable across model candidates ([Bifrost tool scope](https://docs.getbifrost.ai/mcp/filtering)). A catalog or permission change alters the environment the model is solving. Store a fingerprint and a readable schema diff so a reviewer can verify comparability. When a tool change is intentional, issue a new candidate definition and repeat the dependent task fixtures.
+Keep the approved [tool scope](https://docs.getbifrost.ai/mcp/filtering) stable across model candidates. A catalog or permission change alters the environment the model is solving. Store a fingerprint and a readable schema diff so a reviewer can verify comparability. When a tool change is intentional, issue a new candidate definition and repeat the dependent task fixtures.
 
 
 ![MODEL TRIALS: Frozen task set to Bifrost candidates to Paired executions to Release scorecard.](./figure.png)
@@ -217,14 +217,14 @@ The final model-change review should identify which tasks were used to develop t
 
 ## Continue the evaluation
 
-Use the [Bifrost routing evaluation protocol](/blog/bifrost-router-agent-task-evaluation/) for a practical candidate setup and [complexity versus fixed routing](/blog/complexity-routing-vs-fixed-model-agents/) for the policy decision. The existing [gateway test plan](/blog/llm-gateway-test-plan/) covers request infrastructure checks.
+Use the [routing evaluation protocol](/blog/bifrost-router-agent-task-evaluation/) for a practical candidate setup and [complexity versus fixed routing](/blog/complexity-routing-vs-fixed-model-agents/) for the policy decision. The existing [gateway test plan](/blog/llm-gateway-test-plan/) covers request infrastructure checks.
 
 ## Sources and scope
 
 Documentation reviewed on 26 November 2026. Product descriptions are attributed to the linked primary documentation. The worksheets and evaluation scenarios are proposed methods, not reported product benchmark results.
 
-- [Bifrost routing rules](https://docs.getbifrost.ai/providers/routing-rules): request routing configuration.
-- [Bifrost Routers](https://docs.getbifrost.ai/features/routers): current classifier-based routing.
-- [Bifrost OpenTelemetry](https://docs.getbifrost.ai/features/otel): request tracing and application-owned correlation fields.
+- [Routing rules](https://docs.getbifrost.ai/providers/routing-rules): request routing configuration.
+- [Routers](https://docs.getbifrost.ai/features/routers): current classifier-based routing.
+- [OpenTelemetry](https://docs.getbifrost.ai/features/otel): request tracing and application-owned correlation fields.
 - [LiteLLM routing](https://docs.litellm.ai/docs/routing): model deployment routing.
 - [Portkey configurations](https://portkey.ai/docs/product/ai-gateway/configs): gateway configuration identity.

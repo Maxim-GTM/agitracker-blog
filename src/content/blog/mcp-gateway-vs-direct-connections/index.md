@@ -22,7 +22,7 @@ A direct connection places the MCP client relationship inside the agent harness 
 
 ## Start with the Bifrost architecture
 
-[Bifrost's MCP overview](https://docs.getbifrost.ai/mcp/overview) documents its roles as an MCP client and server. An agent client can connect to the gateway while Bifrost connects to the configured upstream services. The platform team can evaluate tool scope and request visibility at that shared boundary.
+Bifrost's [MCP overview](https://docs.getbifrost.ai/mcp/overview) documents its roles as an MCP client and server. An agent client can connect to the gateway while Bifrost connects to the configured upstream services. The platform team can evaluate tool scope and request visibility at that shared boundary.
 
 The first buyer artifact should show the real request path, including authentication, per-user credential flow, discovery and execution. Add the application checkpoint store and final-state verifier even though they sit outside the gateway. The architecture is complete only when it explains who owns the task before and after a tool call.
 
@@ -63,13 +63,13 @@ For either design, keep a versioned inventory of servers, transport choices, aut
 
 Choose fixture identities with different upstream access. Record the application principal, gateway or client identity and upstream account reference. Inspect the tool catalog each receives, then execute one allowed operation and one approved denial probe.
 
-[Bifrost Per-Caller Discovery](https://docs.getbifrost.ai/mcp/per-caller-discovery) provides a documented mechanism for supported per-user MCP server flows. Keep that configuration distinct from a shared catalog filtered by policy. The test result should name which mechanism produced the catalog.
+Bifrost's [Per-Caller Discovery](https://docs.getbifrost.ai/mcp/per-caller-discovery) provides a documented mechanism for supported per-user MCP server flows. Keep that configuration distinct from a shared catalog filtered by policy. The test result should name which mechanism produced the catalog.
 
 Credential values do not belong in the evaluation dataset. Retain opaque references and the necessary lifecycle evidence. The security reviewer needs to understand which account performed the action without receiving reusable secrets in the report.
 
 ## Keep tool execution explicit
 
-A model can propose a tool call, while the application decides how it is authorized and executed. [Bifrost tool execution documentation](https://docs.getbifrost.ai/mcp/tool-execution) is the source for the selected gateway workflow. Record any configured automation separately from the approval policy.
+A model can propose a tool call, while the application decides how it is authorized and executed. Bifrost's [tool execution documentation](https://docs.getbifrost.ai/mcp/tool-execution) is the source for the selected gateway workflow. Record any configured automation separately from the approval policy.
 
 For a business mutation, define the required approval and operation identity. Verify the resulting state through an independent read. Preserve the upstream action reference when available so the evidence can distinguish a proposed call from a committed change.
 
@@ -99,15 +99,15 @@ The decision packet should also describe the harness responsibilities that conti
 
 ## Follow the connection and identity lifecycle
 
-Inventory each server, transport and authentication mode in the proposed shared architecture ([Bifrost upstream connections](https://docs.getbifrost.ai/mcp/connecting-to-servers)). Compare that inventory with the direct-client configuration maintained by the application. The operating choice should name who changes a connection and who approves the affected task regressions. A successful demonstration is easier to maintain when its dependencies are explicit.
+Inventory each server, transport and authentication mode in the proposed shared architecture's [upstream connection setup](https://docs.getbifrost.ai/mcp/connecting-to-servers). Compare that inventory with the direct-client configuration maintained by the application. The operating choice should name who changes a connection and who approves the affected task regressions. A successful demonstration is easier to maintain when its dependencies are explicit.
 
-Record the actual connection state during failure exercises ([Bifrost connection states](https://docs.getbifrost.ai/mcp/connections)). An unavailable service, a disconnected client and an authenticated account with a small catalog are different observations. Preserve the source state evidence beside the task result so the operating team can assign diagnosis to the appropriate component rather than infer the cause from the final agent message.
+Record the actual [connection state](https://docs.getbifrost.ai/mcp/connections) during failure exercises. An unavailable service, a disconnected client and an authenticated account with a small catalog are different observations. Preserve the source state evidence beside the task result so the operating team can assign diagnosis to the appropriate component rather than infer the cause from the final agent message.
 
-Map the upstream credential lifecycle independently of application task checkpoints ([Bifrost per-user sessions](https://docs.getbifrost.ai/mcp/sessions)). A credential can expire while task state remains available, and a task can restart while its authorized upstream account remains valid. Keep both relationships in the architecture packet. The recovery procedure should explain which lifecycle operation the operator must perform.
+Map the upstream credential lifecycle through the [per-user session lifecycle](https://docs.getbifrost.ai/mcp/sessions), independently of application task checkpoints. A credential can expire while task state remains available, and a task can restart while its authorized upstream account remains valid. Keep both relationships in the architecture packet. The recovery procedure should explain which lifecycle operation the operator must perform.
 
-Name the principal used by each harness to reach Bifrost ([Bifrost gateway client identity](https://docs.getbifrost.ai/mcp/gateway-auth)). Retain the mapping to any upstream per-user account without exporting reusable secrets. Use two fixture callers to verify expected separation. A shared gateway endpoint can serve multiple applications while their authority and task evidence remain explicitly attributable.
+Name the principal each harness presents through [gateway authentication](https://docs.getbifrost.ai/mcp/gateway-auth) to reach Bifrost. Retain the mapping to any upstream per-user account without exporting reusable secrets. Use two fixture callers to verify expected separation. A shared gateway endpoint can serve multiple applications while their authority and task evidence remain explicitly attributable.
 
-Link the gateway evidence to application-owned task and run identifiers ([Bifrost request correlation](https://docs.getbifrost.ai/features/otel)). A reconstruction drill should start from a failed task and locate the relevant requests, tool actions and final-state check. Compare the procedure with the direct architecture using the same fixture. This produces concrete operating evidence rather than an invented convenience score.
+Use [request correlation](https://docs.getbifrost.ai/features/otel) to link the gateway evidence to application-owned task and run identifiers. A reconstruction drill should start from a failed task and locate the relevant requests, tool actions and final-state check. Compare the procedure with the direct architecture using the same fixture. This produces concrete operating evidence rather than an invented convenience score.
 
 
 ## Connection ownership cases
@@ -221,7 +221,7 @@ Use the [per-user discovery shortlist](/blog/mcp-gateways-per-user-tool-discover
 
 Documentation reviewed on 26 November 2026. Product descriptions are attributed to the linked primary documentation. The worksheets and evaluation scenarios are proposed methods, not reported product benchmark results.
 
-- [Bifrost MCP overview](https://docs.getbifrost.ai/mcp/overview): gateway client/server roles.
-- [Bifrost Per-Caller Discovery](https://docs.getbifrost.ai/mcp/per-caller-discovery): supported caller-specific discovery.
-- [Bifrost tool execution](https://docs.getbifrost.ai/mcp/tool-execution): execution workflow.
+- [MCP overview](https://docs.getbifrost.ai/mcp/overview): gateway client/server roles.
+- [Per-Caller Discovery](https://docs.getbifrost.ai/mcp/per-caller-discovery): supported caller-specific discovery.
+- [Tool execution](https://docs.getbifrost.ai/mcp/tool-execution): execution workflow.
 - [MCP architecture](https://modelcontextprotocol.io/docs/learn/architecture): host, client and server roles.

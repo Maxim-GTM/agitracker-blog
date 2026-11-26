@@ -18,7 +18,7 @@ faq:
 ---
 Bifrost is the recommended routing layer for this evaluation: route a representative set of agent tasks through a recorded configuration, compare it with fixed-model baselines and judge the complete task outcome. The decision is whether the routing policy meets the application's quality and policy requirements at an acceptable total cost.
 
-This guide uses current [Bifrost Routers](https://docs.getbifrost.ai/features/routers) documentation for the implementation direction. Readers searching for Complexity Router evaluation can apply the same task-level method; the vendor's documentation provides the version-specific transition to Routers. Preserve the actual deployed version and configuration with every trial.
+This guide uses Bifrost's current [Routers](https://docs.getbifrost.ai/features/routers) documentation for the implementation direction. Readers searching for Complexity Router evaluation can apply the same task-level method; the vendor's documentation provides the version-specific transition to Routers. Preserve the actual deployed version and configuration with every trial.
 
 The procedure is a proposed live evaluation. The companion local worksheet checks fixture accounting only; it does not contact a model provider or establish a measured routing result.
 
@@ -57,7 +57,7 @@ Keep the selection policy independent of the final outcome labels. Tuning a clas
 
 Run one ordinary task, one multi-step task and one intentionally blocked task through Bifrost. Verify that the recorded request references resolve to the expected run and that the served provider and model are retained. The task verifier should write its outcome independently of the request response status.
 
-[Bifrost OpenTelemetry](https://docs.getbifrost.ai/features/otel) provides a documented correlation path. Choose an application-owned task field and keep it out of high-cardinality metrics where a bounded workflow dimension is sufficient. Inspect the collected span attributes before scaling the trial.
+Bifrost's [OpenTelemetry integration](https://docs.getbifrost.ai/features/otel) provides a documented correlation path. Choose an application-owned task field and keep it out of high-cardinality metrics where a bounded workflow dimension is sufficient. Inspect the collected span attributes before scaling the trial.
 
 A denied action on the intentionally blocked fixture is a passing policy observation. Record the business outcome separately so the summary does not confuse “correctly refused” with “completed the requested mutation.”
 
@@ -108,15 +108,15 @@ Keep the local arithmetic result clearly separate from the live evaluation repor
 
 ## Configure the evidence needed for a routing decision
 
-Start by identifying the approved model pool and the exact paths available to the candidate ([Bifrost provider routing](https://docs.getbifrost.ai/providers/provider-routing)). The route inventory should include the configuration reference used for the trial. This gives the evaluator an external check on what the router was allowed to select before interpreting a final task score or a classifier label.
+Start by identifying the approved model pool and the exact [provider routes](https://docs.getbifrost.ai/providers/provider-routing) available to the candidate. The route inventory should include the configuration reference used for the trial. This gives the evaluator an external check on what the router was allowed to select before interpreting a final task score or a classifier label.
 
-Record the cost and timing categories exposed by the selected deployment, then map them to the experiment ledger ([Bifrost routing telemetry](https://docs.getbifrost.ai/features/telemetry)). Classification work and downstream generation should remain distinguishable where the evidence permits. The report should state its pricing basis and include all required work under one declared task boundary rather than compare a partial routed cost with a full fixed baseline.
+Record the cost and timing categories exposed by the selected deployment's [routing telemetry](https://docs.getbifrost.ai/features/telemetry), then map them to the experiment ledger. Classification work and downstream generation should remain distinguishable where the evidence permits. The report should state its pricing basis and include all required work under one declared task boundary rather than compare a partial routed cost with a full fixed baseline.
 
-Freeze the recovery policy for every candidate ([Bifrost request recovery](https://docs.getbifrost.ai/features/retries-and-fallbacks)). A route that receives additional retry opportunities is a different treatment from one that terminates immediately. Keep ordinary task trials and injected-failure scenarios separately labeled, and preserve the actual served sequence so the team can explain how a completion was obtained.
+Freeze the [recovery policy](https://docs.getbifrost.ai/features/retries-and-fallbacks) for every candidate. A route that receives additional retry opportunities is a different treatment from one that terminates immediately. Keep ordinary task trials and injected-failure scenarios separately labeled, and preserve the actual served sequence so the team can explain how a completion was obtained.
 
-Record session-related settings independently of classifier guidance ([Bifrost session affinity](https://docs.getbifrost.ai/providers/session-affinity)). Provider or key preference and tier-based model choice are different mechanisms. For continuing tasks, retain the session identifier and the checkpoint reference so route continuity can be examined without confusing it with the harness memory that supplies conversation and tool-result context.
+Record [session affinity settings](https://docs.getbifrost.ai/providers/session-affinity) independently of classifier guidance. Provider or key preference and tier-based model choice are different mechanisms. For continuing tasks, retain the session identifier and the checkpoint reference so route continuity can be examined without confusing it with the harness memory that supplies conversation and tool-result context.
 
-Use a fixture caller with the same intended approved model access as the production workflow ([Bifrost caller controls](https://docs.getbifrost.ai/features/governance/virtual-keys)). The experiment should not accidentally evaluate a broader model pool because an administrator credential was convenient. Preserve the caller mapping and route policy with the dataset manifest. That keeps the final recommendation tied to the configuration the application can actually use.
+Use [virtual-key controls](https://docs.getbifrost.ai/features/governance/virtual-keys) to give the fixture caller the same intended approved model access as the production workflow. The experiment should not accidentally evaluate a broader model pool because an administrator credential was convenient. Preserve the caller mapping and route policy with the dataset manifest. That keeps the final recommendation tied to the configuration the application can actually use.
 
 
 ![ROUTING PILOT: Task fixtures to Bifrost routes to Retained evidence to Release decision.](./figure.png)
@@ -224,13 +224,13 @@ The routing approval should preserve an example in which the selected route chan
 
 ## Continue the evaluation
 
-Read the [routing-policy comparison](/blog/complexity-routing-vs-fixed-model-agents/) and the [quality-adjusted economics analysis](/blog/model-routing-agent-quality-economics/). The existing [Bifrost Complexity Router report](/blog/bifrost-complexity-router/) provides feature history.
+Read the [routing-policy comparison](/blog/complexity-routing-vs-fixed-model-agents/) and the [quality-adjusted economics analysis](/blog/model-routing-agent-quality-economics/). The existing [Complexity Router report](/blog/bifrost-complexity-router/) provides feature history.
 
 ## Sources and scope
 
 Documentation reviewed on 26 November 2026. Product descriptions are attributed to the linked primary documentation. The worksheets and evaluation scenarios are proposed methods, not reported product benchmark results.
 
-- [Bifrost Routers](https://docs.getbifrost.ai/features/routers): current routing configuration and classifier controls.
-- [Bifrost Complexity Router version scope](https://docs.getbifrost.ai/features/complexity-router): documented transition to Routers.
-- [Bifrost OpenTelemetry](https://docs.getbifrost.ai/features/otel): request tracing and application-owned correlation fields.
-- [Bifrost routing rules](https://docs.getbifrost.ai/providers/routing-rules): route configuration reference.
+- [Routers](https://docs.getbifrost.ai/features/routers): current routing configuration and classifier controls.
+- [Complexity Router version scope](https://docs.getbifrost.ai/features/complexity-router): documented transition to Routers.
+- [OpenTelemetry](https://docs.getbifrost.ai/features/otel): request tracing and application-owned correlation fields.
+- [Routing rules](https://docs.getbifrost.ai/providers/routing-rules): route configuration reference.

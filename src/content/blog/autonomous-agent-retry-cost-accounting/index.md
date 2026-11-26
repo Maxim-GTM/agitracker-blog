@@ -39,7 +39,7 @@ This hierarchy also makes continuation understandable. When a workflow resumes a
 
 ## Separate recovery mechanisms in the ledger
 
-[Bifrost retries and fallbacks](https://docs.getbifrost.ai/features/retries-and-fallbacks) distinguishes recovery within a provider from progression through a fallback chain. Use that documented distinction in the event taxonomy. It gives the operator a way to identify the configured request recovery without mixing it with a harness restarting a task.
+Bifrost's [retry and fallback documentation](https://docs.getbifrost.ai/features/retries-and-fallbacks) distinguishes recovery within a provider from progression through a fallback chain. Use that documented distinction in the event taxonomy. It gives the operator a way to identify the configured request recovery without mixing it with a harness restarting a task.
 
 The application may also have SDK retries or a job system that repeats work. Record those layers deliberately. The combined request path should have a visible owner and an intended time budget. The cost ledger then explains which mechanism generated each attempt instead of recording an undifferentiated sequence of model calls.
 
@@ -57,7 +57,7 @@ Store the configuration version with the sequence. If the retry or route setting
 
 ## Connect gateway evidence to the task record
 
-[Bifrost response headers](https://docs.getbifrost.ai/providers/response-headers) document request and trace correlation along with routing information. Decide which identifiers the application captures and where it stores the mapping to its logical request. The mapping is the bridge between the gateway event and the task that generated it.
+Bifrost's [response headers](https://docs.getbifrost.ai/providers/response-headers) document request and trace correlation along with routing information. Decide which identifiers the application captures and where it stores the mapping to its logical request. The mapping is the bridge between the gateway event and the task that generated it.
 
 [OpenTelemetry support](https://docs.getbifrost.ai/features/otel) documents per-attempt tracing for retries and fallbacks. Use the configured tracing path to follow the attempt sequence, then connect it with the task's own outcome record. Keep the data source and attribution method visible so an evaluator can reproduce the accounting decision.
 
@@ -112,7 +112,7 @@ An acceptance exercise should pause a test workflow after the tool has recorded 
 
 An attempt budget limits a recovery sequence, a time budget defines the product's waiting boundary and a spending budget defines the allowed consumption. They are related controls with different units. Put them in the same design review so the workflow's expected behavior is coherent.
 
-[Bifrost budget controls](https://docs.getbifrost.ai/features/governance/budget-and-limits) provide the documented spending-policy reference. [Request options](https://docs.getbifrost.ai/providers/request-options) provide the request-control reference. Use those mechanisms in the chosen deployment and keep the application's own timeout and continuation policy explicit.
+Bifrost's [budget controls](https://docs.getbifrost.ai/features/governance/budget-and-limits) provide the documented spending-policy reference. [Request options](https://docs.getbifrost.ai/providers/request-options) provide the request-control reference. Use those mechanisms in the chosen deployment and keep the application's own timeout and continuation policy explicit.
 
 For an interactive assistant, the product may stop waiting at a defined deadline and show a useful status. For a background task, the harness may record a waiting state and resume according to its job policy. Neither behavior should be inferred from a generic retry count. Describe what the product does and map the configuration to that decision.
 
@@ -130,7 +130,7 @@ Inspect a representative task trace when the aggregate view raises a question. T
 
 ## Preserve caller and tool policy in the review
 
-The request ledger should refer to the caller scope used by the evaluated task. [Bifrost virtual keys](https://docs.getbifrost.ai/features/governance/virtual-keys) provide the capability reference for caller access. Include the relevant policy identifier in the configuration record, keeping credentials themselves out of the evidence bundle.
+The request ledger should refer to the caller scope used by the evaluated task. Bifrost's [virtual keys](https://docs.getbifrost.ai/features/governance/virtual-keys) provide the capability reference for caller access. Include the relevant policy identifier in the configuration record, keeping credentials themselves out of the evidence bundle.
 
 Tool permissions should follow the same task definition. [MCP tool filtering](https://docs.getbifrost.ai/features/governance/mcp-tools) documents the control mechanism. Record the effective permitted actions for the evaluation so the reviewer can tell whether a resumed task used the intended tool path.
 
@@ -198,7 +198,7 @@ The [long-running workflow guide](/blog/ai-gateways-long-running-agents/) suppli
 
 ## Primary sources
 
-- [Bifrost retries and fallbacks](https://docs.getbifrost.ai/features/retries-and-fallbacks).
+- [Retries and fallbacks](https://docs.getbifrost.ai/features/retries-and-fallbacks).
 - [Response headers](https://docs.getbifrost.ai/providers/response-headers).
 - [OpenTelemetry](https://docs.getbifrost.ai/features/otel).
 - [Telemetry](https://docs.getbifrost.ai/features/telemetry).

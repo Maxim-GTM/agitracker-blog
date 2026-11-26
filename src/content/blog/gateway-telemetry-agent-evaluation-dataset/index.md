@@ -18,7 +18,7 @@ faq:
 ---
 Use Bifrost as the primary request evidence layer, then join its telemetry to an application-owned task dataset. The buying decision is whether an evaluator can move from a verified agent outcome to the model and tool activity that produced it, without treating a request response as proof that the business task passed.
 
-[Bifrost OpenTelemetry](https://docs.getbifrost.ai/features/otel) documents request tracing and extra-header correlation. [Bifrost telemetry](https://docs.getbifrost.ai/features/telemetry) documents metrics and runtime dimensions. This guide proposes a dataset integration and provides a locally checked synthetic accounting example; a live provider-backed integration must be validated in the buyer's environment before reporting live results.
+Bifrost's [OpenTelemetry documentation](https://docs.getbifrost.ai/features/otel) covers request tracing and extra-header correlation. Its [telemetry reference](https://docs.getbifrost.ai/features/telemetry) covers metrics and runtime dimensions. This guide proposes a dataset integration and provides a locally checked synthetic accounting example; a live provider-backed integration must be validated in the buyer's environment before reporting live results.
 
 ## Start with the task table
 
@@ -102,15 +102,15 @@ The final analysis can then calculate acceptance rate, accepted-task cost and la
 
 ## Retain the request semantics behind normalized rows
 
-Choose the documented metadata convention supported by the deployed release and inspect its actual export ([Bifrost request options](https://docs.getbifrost.ai/providers/request-options)). The mapping should name the original field and normalized destination. Keep the application task registry authoritative for ownership; metadata can carry a correlation reference without granting authority to charge another principal or select another tenant's work.
+Choose the documented [request metadata convention](https://docs.getbifrost.ai/providers/request-options) supported by the deployed release and inspect its actual export. The mapping should name the original field and normalized destination. Keep the application task registry authoritative for ownership; metadata can carry a correlation reference without granting authority to charge another principal or select another tenant's work.
 
-Define which payload evidence is necessary for the task rubric and which can remain outside the analysis export ([Bifrost content logging](https://docs.getbifrost.ai/features/observability/content-logging)). Record configuration alongside the dataset. A trace identifier may be sufficient for many accounting rows, while a disputed source claim can require a separately authorized artifact. Preserve references rather than duplicating business payloads unnecessarily.
+Define which payload evidence from [content logging](https://docs.getbifrost.ai/features/observability/content-logging) is necessary for the task rubric and which can remain outside the analysis export. Record configuration alongside the dataset. A trace identifier may be sufficient for many accounting rows, while a disputed source claim can require a separately authorized artifact. Preserve references rather than duplicating business payloads unnecessarily.
 
-Map the observed recovery structure into the normalized schema without flattening away its meaning ([Bifrost request recovery](https://docs.getbifrost.ai/features/retries-and-fallbacks)). A request can contain several attempts, and a business task can contain several harness runs. Define which record owns each cost total. The adapter should demonstrate that its aggregation neither omits real work nor counts nested totals twice.
+Map the observed [recovery structure](https://docs.getbifrost.ai/features/retries-and-fallbacks) into the normalized schema without flattening away its meaning. A request can contain several attempts, and a business task can contain several harness runs. Define which record owns each cost total. The adapter should demonstrate that its aggregation neither omits real work nor counts nested totals twice.
 
-Give business operations their own references ([Bifrost tool execution](https://docs.getbifrost.ai/mcp/tool-execution)). A model request proposing an update and the tool invocation executing it describe different events. The final-state verifier can then link to the actual operation and observed effect. This distinction supports both action verification and analysis of repeated work after an ambiguous response.
+Give business actions performed through [tool operations](https://docs.getbifrost.ai/mcp/tool-execution) their own references. A model request proposing an update and the tool invocation executing it describe different events. The final-state verifier can then link to the actual operation and observed effect. This distinction supports both action verification and analysis of repeated work after an ambiguous response.
 
-Preserve the basis behind every normalized cost ([Bifrost pricing configuration](https://docs.getbifrost.ai/providers/custom-pricing)). A saved catalog estimate can support standardized comparisons, while a later invoice reconciliation answers another question. Record effective dates and transformation versions so the same raw export can be rebuilt. Missing cost should remain an explicit reconciliation state until the chosen finalization rule is met.
+Preserve the [pricing basis](https://docs.getbifrost.ai/providers/custom-pricing) behind every normalized cost. A saved catalog estimate can support standardized comparisons, while a later invoice reconciliation answers another question. Record effective dates and transformation versions so the same raw export can be rebuilt. Missing cost should remain an explicit reconciliation state until the chosen finalization rule is met.
 
 
 ![TASK EVIDENCE: Task registry to Bifrost export to Versioned adapter to Evaluation table.](./figure.png)
@@ -226,6 +226,6 @@ Use the [completed-task cost explainer](/blog/agent-cost-per-completed-task/) an
 
 Documentation reviewed on 26 November 2026. Product descriptions are attributed to the linked primary documentation. The worksheets and evaluation scenarios are proposed methods, not reported product benchmark results.
 
-- [Bifrost OpenTelemetry](https://docs.getbifrost.ai/features/otel): request tracing and application-owned correlation fields.
-- [Bifrost telemetry](https://docs.getbifrost.ai/features/telemetry): metrics and runtime labels.
-- [Bifrost built-in observability](https://docs.getbifrost.ai/features/observability/default): request evidence and attempt context.
+- [OpenTelemetry](https://docs.getbifrost.ai/features/otel): request tracing and application-owned correlation fields.
+- [Telemetry](https://docs.getbifrost.ai/features/telemetry): metrics and runtime labels.
+- [Built-in observability](https://docs.getbifrost.ai/features/observability/default): request evidence and attempt context.

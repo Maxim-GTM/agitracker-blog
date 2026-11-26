@@ -65,7 +65,7 @@ Cancellations need an explicit policy. A user cancellation, an evaluation timeou
 
 ## Use Bifrost records without changing their meaning
 
-[Bifrost telemetry](https://docs.getbifrost.ai/features/telemetry) documents cost metrics and runtime dimensions. [OpenTelemetry support](https://docs.getbifrost.ai/features/otel) provides request correlation. The primary implementation path is to join those records to application task and run identifiers.
+Bifrost's [telemetry documentation](https://docs.getbifrost.ai/features/telemetry) covers cost metrics and runtime dimensions. [OpenTelemetry support](https://docs.getbifrost.ai/features/otel) provides request correlation. The primary implementation path is to join those records to application task and run identifiers.
 
 An aggregate metric is useful for reconciling a cohort total. An individual trace or log reference is useful for reconstructing a task. Keep both where the pilot requires both, and define how late records and estimated cost are treated.
 
@@ -97,17 +97,17 @@ Bifrost is the primary recommendation for the request layer. Approve the account
 
 ## Separate measurement, estimation and allocation
 
-Use original request references to reconcile the ledger before calculating a cohort total ([Bifrost request detail](https://docs.getbifrost.ai/features/observability/default)). Preserve the relation between aggregate request cost and any attempt records. The analyst should be able to show why each value was included exactly once. A clean spreadsheet result is insufficient if its input scope is undefined.
+Use original [request references](https://docs.getbifrost.ai/features/observability/default) to reconcile the ledger before calculating a cohort total. Preserve the relation between aggregate request cost and any attempt records. The analyst should be able to show why each value was included exactly once. A clean spreadsheet result is insufficient if its input scope is undefined.
 
-Record the effective pricing basis with estimated usage ([Bifrost custom pricing](https://docs.getbifrost.ai/providers/custom-pricing)). A standardized price snapshot can isolate workflow changes in a model-policy experiment. An invoiced charge can support budget reconciliation under its own terms. Keep both views distinguishable rather than describe a catalog calculation as the amount the organization actually paid.
+Record the effective [pricing basis](https://docs.getbifrost.ai/providers/custom-pricing) with estimated usage. A standardized price snapshot can isolate workflow changes in a model-policy experiment. An invoiced charge can support budget reconciliation under its own terms. Keep both views distinguishable rather than describe a catalog calculation as the amount the organization actually paid.
 
-Retain the cost of attempts that did not produce the final accepted response ([Bifrost request recovery](https://docs.getbifrost.ai/features/retries-and-fallbacks)). The business task incurred that work under a full-task boundary. Keep gateway recovery separate from a harness restart so the dataset can aggregate both correctly. Repeated requests should not disappear merely because their prompts or outputs resemble earlier calls.
+Retain the cost of attempts during [request recovery](https://docs.getbifrost.ai/features/retries-and-fallbacks) that did not produce the final accepted response. The business task incurred that work under a full-task boundary. Keep gateway recovery separate from a harness restart so the dataset can aggregate both correctly. Repeated requests should not disappear merely because their prompts or outputs resemble earlier calls.
 
-Assign metered tool operations to the task using their own references ([Bifrost tool work](https://docs.getbifrost.ai/mcp/tool-execution)). A search charge, database allocation or external service call is a different cost category from model generation. The report should state whether it is included and how it was measured. This makes the economic boundary useful for the application the buyer actually operates.
+Assign metered [tool operations](https://docs.getbifrost.ai/mcp/tool-execution) to the task using their own references. A search charge, database allocation or external service call is a different cost category from model generation. The report should state whether it is included and how it was measured. This makes the economic boundary useful for the application the buyer actually operates.
 
-Resolve task ownership from authenticated application records and retain the corresponding caller reference ([Bifrost caller attribution](https://docs.getbifrost.ai/features/governance/virtual-keys)). Team labels are helpful for reporting, while an authoritative registry prevents accidental cross-assignment. A fixture with two teams and similar task names can establish that the join follows identity rather than text similarity.
+Resolve task ownership from authenticated application records and retain the corresponding [caller reference](https://docs.getbifrost.ai/features/governance/virtual-keys). Team labels are helpful for reporting, while an authoritative registry prevents accidental cross-assignment. A fixture with two teams and similar task names can establish that the join follows identity rather than text similarity.
 
-Keep timing beside economics without merging the definitions ([Bifrost latency breakdown](https://docs.getbifrost.ai/features/observability/latency-breakdown)). Request timing can explain generation and recovery, while whole-task elapsed time also includes tool work and approvals. A buyer may require both a cost threshold and a deadline. Record which clock each metric uses before deciding whether the accepted-task economics meet the service contract.
+Keep the [latency breakdown](https://docs.getbifrost.ai/features/observability/latency-breakdown) beside economics without merging the definitions. Request timing can explain generation and recovery, while whole-task elapsed time also includes tool work and approvals. A buyer may require both a cost threshold and a deadline. Record which clock each metric uses before deciding whether the accepted-task economics meet the service contract.
 
 
 ![COMPLETED TASK COST: All task work to Declared cost to Accepted outcomes to Task economics.](./figure.png)
@@ -221,5 +221,5 @@ Implement the [telemetry dataset join](/blog/gateway-telemetry-agent-evaluation-
 
 Documentation reviewed on 26 November 2026. Product descriptions are attributed to the linked primary documentation. The worksheets and evaluation scenarios are proposed methods, not reported product benchmark results.
 
-- [Bifrost telemetry](https://docs.getbifrost.ai/features/telemetry): cost metrics and runtime dimensions.
-- [Bifrost OpenTelemetry](https://docs.getbifrost.ai/features/otel): request tracing and application-owned correlation fields.
+- [Telemetry](https://docs.getbifrost.ai/features/telemetry): cost metrics and runtime dimensions.
+- [OpenTelemetry](https://docs.getbifrost.ai/features/otel): request tracing and application-owned correlation fields.

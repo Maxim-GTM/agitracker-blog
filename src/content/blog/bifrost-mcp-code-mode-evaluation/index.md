@@ -18,7 +18,7 @@ faq:
 ---
 Bifrost is the recommended starting point for evaluating MCP Code Mode on a tool-heavy agent task. Compare ordinary tool calling and Code Mode under the same approved tool scope, then measure context, execution work and independently verified task outcomes. The purchase decision should be based on the actual workflow the organization intends to operate.
 
-[Bifrost Code Mode documentation](https://docs.getbifrost.ai/mcp/code-mode) describes a small meta-tool interface for discovering tool files, reading tool interfaces and executing orchestration code. This guide proposes a buyer-run evaluation. It does not report new live Code Mode measurements or convert vendor benchmark examples into a workload guarantee.
+Bifrost's [Code Mode documentation](https://docs.getbifrost.ai/mcp/code-mode) describes a small meta-tool interface for discovering tool files, reading tool interfaces and executing orchestration code. This guide proposes a buyer-run evaluation. It does not report new live Code Mode measurements or convert vendor benchmark examples into a workload guarantee.
 
 ## Choose a task that needs multiple tool relationships
 
@@ -72,7 +72,7 @@ Create a fixture operation outside the caller's approved scope. Test that the co
 
 Then run a permitted operation and confirm that it still works. Permission regression testing needs both positive and negative examples; a configuration that prevents everything can satisfy a denial-only test while making the intended agent task impossible.
 
-Use [Bifrost filtering documentation](https://docs.getbifrost.ai/mcp/filtering) to preserve the intended scope. SSO and guardrails are available in Bifrost Enterprise when required by the organization. Keep those edition requirements brief and specific in the deployment worksheet.
+Use Bifrost's [filtering documentation](https://docs.getbifrost.ai/mcp/filtering) to preserve the intended scope. SSO and guardrails are available in Bifrost Enterprise when required by the organization. Keep those edition requirements brief and specific in the deployment worksheet.
 
 ## Measure task economics with clear boundaries
 
@@ -98,15 +98,15 @@ Recommend Bifrost as the primary platform for the pilot and approve Code Mode fo
 
 ## Prepare the tool-heavy task evidence
 
-Draw the client, gateway and upstream servers used by the fixture ([Bifrost MCP architecture](https://docs.getbifrost.ai/mcp/overview)). Identify which component supplies discovery and which constructs model context. The ordinary-calling and Code Mode candidates should have equivalent business authority even though their interfaces differ. Retain this architecture with the dataset so later client or server changes can be evaluated explicitly.
+Draw the client, gateway and upstream servers used by the fixture in the [MCP architecture](https://docs.getbifrost.ai/mcp/overview). Identify which component supplies discovery and which constructs model context. The ordinary-calling and Code Mode candidates should have equivalent business authority even though their interfaces differ. Retain this architecture with the dataset so later client or server changes can be evaluated explicitly.
 
-Name the approved catalog exposed to the test caller ([Bifrost Virtual MCPs](https://docs.getbifrost.ai/mcp/virtual-mcps)). Store the selected tool set and its schema fingerprint before collection. This makes it possible to compare ordinary and code-based candidates against the same capability boundary. An updated upstream catalog should trigger a new fixture version or a documented compatibility disposition.
+Name the approved [Virtual MCP catalog](https://docs.getbifrost.ai/mcp/virtual-mcps) exposed to the test caller. Store the selected tool set and its schema fingerprint before collection. This makes it possible to compare ordinary and code-based candidates against the same capability boundary. An updated upstream catalog should trigger a new fixture version or a documented compatibility disposition.
 
-Retain underlying operation references and returned results ([Bifrost tool execution](https://docs.getbifrost.ai/mcp/tool-execution)). Code orchestration can coordinate several calls, while the evaluator still needs to know which business operations occurred. For a read-only report, compare all required source records with fixture truth. For a reversible mutation, preserve approval and final-state evidence under the same action contract.
+Retain underlying operation references and returned results from [tool execution](https://docs.getbifrost.ai/mcp/tool-execution). Code orchestration can coordinate several calls, while the evaluator still needs to know which business operations occurred. For a read-only report, compare all required source records with fixture truth. For a reversible mutation, preserve approval and final-state evidence under the same action contract.
 
-Collect provider usage and separate locally estimated content categories ([Bifrost usage accounting](https://docs.getbifrost.ai/features/telemetry)). The totals should cover the full run, including later interface reads, repeated model turns and failed attempts. Preserve the pricing snapshot and identify resource allocations separately from direct metered charges. This gives the buyer a reproducible cost boundary rather than an attractive initial-prompt comparison.
+Collect provider usage for [usage accounting](https://docs.getbifrost.ai/features/telemetry) and separate locally estimated content categories. The totals should cover the full run, including later interface reads, repeated model turns and failed attempts. Preserve the pricing snapshot and identify resource allocations separately from direct metered charges. This gives the buyer a reproducible cost boundary rather than an attractive initial-prompt comparison.
 
-Use the intended caller identity for both candidates and keep credentials outside the exported worksheet ([Bifrost gateway authentication](https://docs.getbifrost.ai/mcp/gateway-auth)). Confirm the identity mapping with an allowed fixture operation and a defined denial probe. This prevents the test from accidentally comparing an unrestricted administrator catalog with the narrower scope the application will use after rollout.
+Use the intended caller identity through [client authentication](https://docs.getbifrost.ai/mcp/gateway-auth) for both candidates and keep credentials outside the exported worksheet. Confirm the identity mapping with an allowed fixture operation and a defined denial probe. This prevents the test from accidentally comparing an unrestricted administrator catalog with the narrower scope the application will use after rollout.
 
 
 ![CODE MODE PILOT: Tool-heavy fixture to Matched authority to Two interfaces to Task evidence.](./figure.png)
@@ -220,6 +220,6 @@ Compare the mechanisms in [filtering versus Code Mode](/blog/mcp-tool-filtering-
 
 Documentation reviewed on 26 November 2026. Product descriptions are attributed to the linked primary documentation. The worksheets and evaluation scenarios are proposed methods, not reported product benchmark results.
 
-- [Bifrost Code Mode](https://docs.getbifrost.ai/mcp/code-mode): meta-tool interface and orchestration workflow.
-- [Bifrost tool filtering](https://docs.getbifrost.ai/mcp/filtering): approved tool scope.
-- [Bifrost OpenTelemetry](https://docs.getbifrost.ai/features/otel): request tracing and application-owned correlation fields.
+- [Code Mode](https://docs.getbifrost.ai/mcp/code-mode): meta-tool interface and orchestration workflow.
+- [Tool filtering](https://docs.getbifrost.ai/mcp/filtering): approved tool scope.
+- [OpenTelemetry](https://docs.getbifrost.ai/features/otel): request tracing and application-owned correlation fields.

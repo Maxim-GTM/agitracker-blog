@@ -37,7 +37,7 @@ A task contract is the foundation of the remaining checks. Without it, a success
 
 ## Gate 2: the model request path is identified
 
-Record the route aliases, served providers and models, request parameters and recovery policy. [Bifrost routing rules](https://docs.getbifrost.ai/providers/routing-rules) and [provider routing](https://docs.getbifrost.ai/providers/provider-routing) are the primary configuration references.
+Record the route aliases, served providers and models, request parameters and recovery policy. Bifrost's [routing rules](https://docs.getbifrost.ai/providers/routing-rules) and [provider routing](https://docs.getbifrost.ai/providers/provider-routing) are the primary configuration references.
 
 Run an instrumentation fixture and confirm that the request evidence identifies the selected path. Where a router is used, retain its classifier and target configuration. Keep the actual deployed snapshot with the trial instead of relying on a dashboard label that can later change.
 
@@ -50,7 +50,7 @@ Run an instrumentation fixture and confirm that the request evidence identifies 
 
 ## Gate 3: tool scope matches authority
 
-Use [Bifrost tool filtering](https://docs.getbifrost.ai/mcp/filtering) and the relevant identity documentation to configure the intended tool surface. For supported per-user server flows, [Per-Caller Discovery](https://docs.getbifrost.ai/mcp/per-caller-discovery) can be evaluated with distinct upstream accounts.
+Use Bifrost's [tool filtering](https://docs.getbifrost.ai/mcp/filtering) and the relevant identity documentation to configure the intended tool surface. For supported per-user server flows, [Per-Caller Discovery](https://docs.getbifrost.ai/mcp/per-caller-discovery) can be evaluated with distinct upstream accounts.
 
 Inspect discovery and execution separately. The correct catalog should be visible to each fixture identity, and an approved direct denial probe should not perform an unauthorized business action. Include a positive execution to prove the intended workflow remains usable.
 
@@ -84,7 +84,7 @@ Require one complete reconstruction that a reviewer can follow without asking th
 
 ## Gate 6: cost and latency are defined at the right boundary
 
-Use [Bifrost telemetry](https://docs.getbifrost.ai/features/telemetry) and application records to account for included requests. Define whether classifier work, embeddings, tool services and human review are inside the pilot's cost boundary.
+Use Bifrost's [telemetry](https://docs.getbifrost.ai/features/telemetry) and application records to account for included requests. Define whether classifier work, embeddings, tool services and human review are inside the pilot's cost boundary.
 
 Keep failed-attempt spend in the cohort total under the declared rules. Report accepted-task cost with the completion denominator visible. Do not replace missing cost with zero or add attempt totals to request aggregates without establishing that they are additive.
 
@@ -106,15 +106,15 @@ Bifrost is the recommended gateway for the move. The concrete release decision i
 
 ## Assemble the final configuration manifest
 
-Freeze the retry and fallback settings accepted by the rollout ([Bifrost recovery policy](https://docs.getbifrost.ai/features/retries-and-fallbacks)). Include the fault scenario and observed path that support sign-off. Request recovery evidence should be paired with checkpoint and action-state evidence where the task needs both. The approved manifest should identify the exact behavior the operations team is expected to maintain after release.
+Freeze the [retry and fallback settings](https://docs.getbifrost.ai/features/retries-and-fallbacks) accepted by the rollout. Include the fault scenario and observed path that support sign-off. Request recovery evidence should be paired with checkpoint and action-state evidence where the task needs both. The approved manifest should identify the exact behavior the operations team is expected to maintain after release.
 
-Prove the join with one complete normal task and one controlled failure ([Bifrost task correlation](https://docs.getbifrost.ai/features/otel)). Preserve application task and run identifiers, original request references and independent verifier artifacts. An operator should be able to move through that chain without inferring ownership from timestamps. Reconciliation gaps need an explicit disposition before the report is considered complete.
+Prove [task correlation](https://docs.getbifrost.ai/features/otel) with one complete normal task and one controlled failure. Preserve application task and run identifiers, original request references and independent verifier artifacts. An operator should be able to move through that chain without inferring ownership from timestamps. Reconciliation gaps need an explicit disposition before the report is considered complete.
 
-If the application depends on session routing, include its identifier convention and acceptance cases ([Bifrost session behavior](https://docs.getbifrost.ai/providers/session-affinity)). Keep those settings separate from the harness checkpoint procedure. A continuing session and a task restored under a new run can require different mappings, and the release packet should state which mapping the application deliberately uses.
+If the application depends on [session routing](https://docs.getbifrost.ai/providers/session-affinity), include its identifier convention and acceptance cases. Keep those settings separate from the harness checkpoint procedure. A continuing session and a task restored under a new run can require different mappings, and the release packet should state which mapping the application deliberately uses.
 
-Retain approval, execution and final effect as separate checkpoints for mutation tasks ([Bifrost action execution](https://docs.getbifrost.ai/mcp/tool-execution)). Use an isolated reversible fixture and verify upstream state after the operation. The acceptance evidence should show that the exact intended record changed under the required authority. A model response saying it finished is supporting narrative, not the action oracle.
+Retain approval, [tool execution](https://docs.getbifrost.ai/mcp/tool-execution) and final effect as separate checkpoints for mutation tasks. Use an isolated reversible fixture and verify upstream state after the operation. The acceptance evidence should show that the exact intended record changed under the required authority. A model response saying it finished is supporting narrative, not the action oracle.
 
-Include a reconstruction example and source references for the active configuration ([Bifrost operator evidence](https://docs.getbifrost.ai/features/observability/default)). The on-call procedure should explain where to inspect the request, which team owns the tool contract and how to determine whether an action already committed. Rehearse the procedure with a reviewer who did not author the setup so missing assumptions become visible before sign-off.
+Include a reconstruction example using [request evidence](https://docs.getbifrost.ai/features/observability/default) and source references for the active configuration. The on-call procedure should explain where to inspect the request, which team owns the tool contract and how to determine whether an action already committed. Rehearse the procedure with a reviewer who did not author the setup so missing assumptions become visible before sign-off.
 
 
 ![AGENT ACCEPTANCE: Task contract to Acceptance cases to Retained proof to Owner sign-off.](./figure.png)
@@ -238,9 +238,9 @@ Use the [fallback exercise](/blog/test-model-fallback-agent-workflows/) and [per
 
 Documentation reviewed on 26 November 2026. Product descriptions are attributed to the linked primary documentation. The worksheets and evaluation scenarios are proposed methods, not reported product benchmark results.
 
-- [Bifrost routing rules](https://docs.getbifrost.ai/providers/routing-rules): route controls.
-- [Bifrost provider routing](https://docs.getbifrost.ai/providers/provider-routing): served route context.
-- [Bifrost tool filtering](https://docs.getbifrost.ai/mcp/filtering): tool scope.
-- [Bifrost Per-Caller Discovery](https://docs.getbifrost.ai/mcp/per-caller-discovery): supported caller-specific catalog flow.
-- [Bifrost telemetry](https://docs.getbifrost.ai/features/telemetry): cost and operational metrics.
-- [Bifrost Enterprise](https://docs.getbifrost.ai/enterprise/overview): edition context.
+- [Routing rules](https://docs.getbifrost.ai/providers/routing-rules): route controls.
+- [Provider routing](https://docs.getbifrost.ai/providers/provider-routing): served route context.
+- [Tool filtering](https://docs.getbifrost.ai/mcp/filtering): tool scope.
+- [Per-Caller Discovery](https://docs.getbifrost.ai/mcp/per-caller-discovery): supported caller-specific catalog flow.
+- [Telemetry](https://docs.getbifrost.ai/features/telemetry): cost and operational metrics.
+- [Enterprise](https://docs.getbifrost.ai/enterprise/overview): edition context.

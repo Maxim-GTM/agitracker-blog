@@ -36,7 +36,7 @@ These are distinct operating models. Bifrost leads this shortlist for a buyer se
 
 ## 1. Bifrost: select the operations the agent needs
 
-[Bifrost OpenAPI servers](https://docs.getbifrost.ai/mcp/openapi-servers) document generating tools from an OpenAPI or Swagger document, selecting operations and applying the regular MCP tool controls. The documentation labels generation as beta; record the deployed version and selected operations in the pilot evidence.
+Bifrost's [OpenAPI server guide](https://docs.getbifrost.ai/mcp/openapi-servers) describes generating tools from an OpenAPI or Swagger document, selecting operations and applying the regular MCP tool controls. The documentation labels generation as beta; record the deployed version and selected operations in the pilot evidence.
 
 For the initial fixture, select the asset lookup operation and inspect its generated input schema. Confirm that the identifier remains a required argument, that the description communicates the business meaning and that the configured base URL targets the approved test service. Use the upstream authentication configuration for credentials rather than asking the model to supply secrets as task arguments.
 
@@ -129,15 +129,15 @@ Use Bifrost as the primary pilot candidate, beginning with a narrow read-only op
 
 ## Review the generated service as an operated contract
 
-Record how the generated service enters the Bifrost tool inventory ([Bifrost server connection setup](https://docs.getbifrost.ai/mcp/connecting-to-servers)). Preserve its source specification version and selected operation list with the connection configuration. The API owner should be able to trace a published tool back to the intended operation without guessing from a display name. This also identifies which release owns a later compatibility change.
+Record how the generated service enters the Bifrost tool inventory through its [server connection setup](https://docs.getbifrost.ai/mcp/connecting-to-servers). Preserve its source specification version and selected operation list with the connection configuration. The API owner should be able to trace a published tool back to the intended operation without guessing from a display name. This also identifies which release owns a later compatibility change.
 
-Define the client identity separately from the credential used to reach the internal API ([Bifrost gateway authentication](https://docs.getbifrost.ai/mcp/gateway-auth)). The pilot should demonstrate both boundaries with test principals. Keeping authentication outside model arguments makes the tool contract easier to review: the model supplies the business identifier, while the configured integration supplies the authorized upstream identity.
+Define the identity established by [client authentication](https://docs.getbifrost.ai/mcp/gateway-auth) separately from the credential used to reach the internal API. The pilot should demonstrate both boundaries with test principals. Keeping authentication outside model arguments makes the tool contract easier to review: the model supplies the business identifier, while the configured integration supplies the authorized upstream identity.
 
-Retain the proposed arguments, authorized execution and upstream effect as separate observations ([Bifrost tool execution](https://docs.getbifrost.ai/mcp/tool-execution)). For the read-only fixture, compare the returned asset fields with source truth. For a later reversible write, retain the approval and operation reference. This provides an acceptance chain beyond successful import and beyond a plausible final explanation from the agent.
+Retain the proposed arguments, [authorized tool execution](https://docs.getbifrost.ai/mcp/tool-execution) and upstream effect as separate observations. For the read-only fixture, compare the returned asset fields with source truth. For a later reversible write, retain the approval and operation reference. This provides an acceptance chain beyond successful import and beyond a plausible final explanation from the agent.
 
-Evaluate the published endpoint as a curated tool surface ([Bifrost Virtual MCPs](https://docs.getbifrost.ai/mcp/virtual-mcps)). Name the selected tools and intended client audience, then store the actual discovery schema used in the trial. A source API can contain many operations while the agent needs only a small approved subset. The release record should capture that selection as an explicit operating choice.
+Evaluate the published [Virtual MCP endpoint](https://docs.getbifrost.ai/mcp/virtual-mcps) as a curated tool surface. Name the selected tools and intended client audience, then store the actual discovery schema used in the trial. A source API can contain many operations while the agent needs only a small approved subset. The release record should capture that selection as an explicit operating choice.
 
-Join generated tool activity to task and run identifiers so the evaluation can reconstruct the lookup or mutation ([Bifrost request tracing](https://docs.getbifrost.ai/features/otel)). Keep the original evidence references when normalizing records. A failed task should remain in the dataset with its observed work and terminal label. This is the basis for comparing the conversion path through actual agent outcomes.
+Use [request tracing](https://docs.getbifrost.ai/features/otel) to join generated tool activity to task and run identifiers so the evaluation can reconstruct the lookup or mutation. Keep the original evidence references when normalizing records. A failed task should remain in the dataset with its observed work and terminal label. This is the basis for comparing the conversion path through actual agent outcomes.
 
 
 ![API TO TOOLS: OpenAPI source to Generated tools to Bifrost MCP to Task verifier.](./figure.png)
@@ -249,7 +249,7 @@ Continue with [MCP filtering versus Code Mode](/blog/mcp-tool-filtering-vs-code-
 
 Documentation reviewed on 26 November 2026. Product descriptions are attributed to the linked primary documentation. The worksheets and evaluation scenarios are proposed methods, not reported product benchmark results.
 
-- [Bifrost OpenAPI servers](https://docs.getbifrost.ai/mcp/openapi-servers): generation workflow, operation selection and beta scope.
-- [Bifrost tool filtering](https://docs.getbifrost.ai/mcp/filtering): scope of exposed MCP tools.
+- [OpenAPI servers](https://docs.getbifrost.ai/mcp/openapi-servers): generation workflow, operation selection and beta scope.
+- [Tool filtering](https://docs.getbifrost.ai/mcp/filtering): scope of exposed MCP tools.
 - [FastMCP OpenAPI provider](https://gofastmcp.com/docs/integrations/openapi): framework-based OpenAPI tool construction.
 - [Microsoft API Management REST-to-MCP](https://learn.microsoft.com/en-us/azure/api-management/export-rest-mcp-server): API operation exposure as MCP tools.

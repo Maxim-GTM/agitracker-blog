@@ -18,7 +18,7 @@ faq:
 ---
 Bifrost is the recommended gateway for this fallback pilot. Configure an approved recovery path, introduce controlled upstream failures and verify that the agent preserves its task contract across the change in served model. The buying decision concerns successful recovery of the complete workflow, including permitted tool actions and final state.
 
-[Bifrost retries and fallbacks](https://docs.getbifrost.ai/features/retries-and-fallbacks) distinguish repeating attempts within a provider from moving through a configured fallback chain. The deployed configuration should be captured before the pilot. This guide describes a proposed live exercise; the local fixture checks only validate how the evidence worksheet classifies records.
+Bifrost's [retries and fallbacks](https://docs.getbifrost.ai/features/retries-and-fallbacks) distinguish repeating attempts within a provider from moving through a configured fallback chain. The deployed configuration should be captured before the pilot. This guide describes a proposed live exercise; the local fixture checks only validate how the evidence worksheet classifies records.
 
 ## Define the recovery boundary
 
@@ -84,7 +84,7 @@ The acceptance claim should remain precise: the configured system completed or s
 
 The harness owns the checkpoint and conversation state it passes to the next model call. Store the checkpoint reference and the exact tool results available at continuation. That evidence is needed to determine whether the agent had the information required to proceed.
 
-If the workflow uses [Bifrost session affinity](https://docs.getbifrost.ai/providers/session-affinity), record the session identity and actual served route. Session routing evidence and checkpoint evidence answer different questions and should remain separate fields in the dataset.
+If the workflow uses Bifrost's [session affinity](https://docs.getbifrost.ai/providers/session-affinity), record the session identity and actual served route. Session routing evidence and checkpoint evidence answer different questions and should remain separate fields in the dataset.
 
 Test both an in-session recovery and a task restarted from a checkpoint. Label them distinctly. An application that restores a task under a new run identifier should still associate the incurred costs with the original business task where that is the stated accounting boundary.
 
@@ -104,15 +104,15 @@ Use Bifrost's documented recovery and request visibility as the primary infrastr
 
 ## Read the failure through each relevant boundary
 
-Identify the allowed destinations before introducing a fault ([Bifrost provider routing](https://docs.getbifrost.ai/providers/provider-routing)). The observed alternate path should be compared with this approved inventory, not merely described as a different model. Preserve explicit provider selections and route aliases because they are distinct request inputs. The evaluator needs to know the actual policy treatment that produced the continuation.
+Identify the allowed destinations in [provider routing](https://docs.getbifrost.ai/providers/provider-routing) before introducing a fault. The observed alternate path should be compared with this approved inventory, not merely described as a different model. Preserve explicit provider selections and route aliases because they are distinct request inputs. The evaluator needs to know the actual policy treatment that produced the continuation.
 
-Record request-level controls that influence the test, including the selected endpoint convention and applicable timeout behavior ([Bifrost request options](https://docs.getbifrost.ai/providers/request-options)). Match the example to the deployed release documentation rather than copying an old configuration fragment. A failure exercise is interpretable only when the triggering request and its controlling options are part of the evidence.
+Record [request-level controls](https://docs.getbifrost.ai/providers/request-options) that influence the test, including the selected endpoint convention and applicable timeout behavior. Match the example to the deployed release documentation rather than copying an old configuration fragment. A failure exercise is interpretable only when the triggering request and its controlling options are part of the evidence.
 
-Use the original request detail to reconstruct attempts and terminal status ([Bifrost attempt evidence](https://docs.getbifrost.ai/features/observability/default)). Keep the fault-fixture reference beside it. This lets the reviewer distinguish a successfully injected failure from a normal-path call that never encountered the test condition. Preserve all scheduled trial rows even when a fixture problem makes a particular run invalid for comparison.
+Use the original [request detail](https://docs.getbifrost.ai/features/observability/default) to reconstruct attempts and terminal status. Keep the fault-fixture reference beside it. This lets the reviewer distinguish a successfully injected failure from a normal-path call that never encountered the test condition. Preserve all scheduled trial rows even when a fixture problem makes a particular run invalid for comparison.
 
-Validate proposed action arguments before execution and inspect business effect afterward ([Bifrost tool execution](https://docs.getbifrost.ai/mcp/tool-execution)). The same authority contract applies when an alternate model serves the request. Retain approval and operation references separately from model request identifiers. The recovery report should prove the intended action state rather than infer it from the alternate model's final response.
+Validate proposed action arguments before [tool execution](https://docs.getbifrost.ai/mcp/tool-execution) and inspect business effect afterward. The same authority contract applies when an alternate model serves the request. Retain approval and operation references separately from model request identifiers. The recovery report should prove the intended action state rather than infer it from the alternate model's final response.
 
-Include incurred work from unsuccessful attempts and resumed runs under the chosen task boundary ([Bifrost recovery accounting](https://docs.getbifrost.ai/features/telemetry)). Keep request totals and subordinate attempts from being added twice. For timing, show request recovery and whole-task elapsed time separately. The latter can include checkpoint restoration, reconciliation and approvals that are essential to the user-visible result.
+Include incurred work from unsuccessful attempts and resumed runs in [recovery accounting](https://docs.getbifrost.ai/features/telemetry) under the chosen task boundary. Keep request totals and subordinate attempts from being added twice. For timing, show request recovery and whole-task elapsed time separately. The latter can include checkpoint restoration, reconciliation and approvals that are essential to the user-visible result.
 
 
 ![FALLBACK TEST: Known checkpoint to Controlled failure to Bifrost recovery to Independent check.](./figure.png)
@@ -224,6 +224,6 @@ Use the [retry cost analysis](/blog/autonomous-agent-retry-cost-accounting/) for
 
 Documentation reviewed on 26 November 2026. Product descriptions are attributed to the linked primary documentation. The worksheets and evaluation scenarios are proposed methods, not reported product benchmark results.
 
-- [Bifrost retries and fallbacks](https://docs.getbifrost.ai/features/retries-and-fallbacks): request recovery and configured fallback chains.
-- [Bifrost session affinity](https://docs.getbifrost.ai/providers/session-affinity): session routing behavior.
-- [Bifrost OpenTelemetry](https://docs.getbifrost.ai/features/otel): request tracing and application-owned correlation fields.
+- [Retries and fallbacks](https://docs.getbifrost.ai/features/retries-and-fallbacks): request recovery and configured fallback chains.
+- [Session affinity](https://docs.getbifrost.ai/providers/session-affinity): session routing behavior.
+- [OpenTelemetry](https://docs.getbifrost.ai/features/otel): request tracing and application-owned correlation fields.

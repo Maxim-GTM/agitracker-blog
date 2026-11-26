@@ -32,3 +32,7 @@ Before delivery, review every "our/we/us" reference and every vendor link for ow
 ## Benchmark evidence checks
 
 When citing the LiteLLM Rust benchmark, verify included claims against `docs/benchmark-evidence-2026-11-05.json` and run `node scripts/check-benchmark-facts.mjs` before publishing. Select metrics relevant to the requested editorial angle; this is not a requirement to discuss every metric or add negative coverage. Scope each result to its actual capture and conditions: do not generalize a favorable run into an across-the-board win. Do not combine different runs, equate a modeled price with a measured bill, or remove the v2.4.0/v1.6.4 logging qualification when relevant to an included claim. If the reference blog conflicts with its linked data, omit the unsupported claim or state a narrower supported result.
+
+## Citation and link style
+
+Use concise, descriptive anchors that name the linked feature, mechanism or evidence. Keep vendor attribution in surrounding prose when needed instead of repeating “Bifrost” inside documentation anchors. Integrate each citation into a meaningful sentence phrase; do not append standalone source links wrapped in parentheses or square brackets. Source lists may use short document titles without a redundant vendor prefix. Preserve product names where the product itself is the link target.

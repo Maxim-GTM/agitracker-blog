@@ -24,7 +24,7 @@ Session affinity is a routing mechanism. Persistent task state is an application
 
 An agent can issue many model calls during one task. A gateway may have several eligible provider routes or keys for those calls. Affinity uses the session relationship to prefer an eligible route that previously served it.
 
-[Bifrost session affinity documentation](https://docs.getbifrost.ai/providers/session-affinity) describes the provider and key behavior, session identifiers and their interaction with allowed routing choices. Keep the deployed release and configuration with the pilot because these details determine the expected observation.
+Bifrost's [session affinity documentation](https://docs.getbifrost.ai/providers/session-affinity) describes the provider and key behavior, session identifiers and their interaction with allowed routing choices. Keep the deployed release and configuration with the pilot because these details determine the expected observation.
 
 The routing preference should not be described as the agent's memory. A model provider, gateway, harness and business system each maintain different kinds of state. The architecture review needs a named owner for each.
 
@@ -97,15 +97,15 @@ Bifrost is the primary recommendation for the routing layer. Approve the deploym
 
 ## Keep every kind of continuity attributable
 
-Capture the configured recovery policy with the affinity trial ([Bifrost recovery behavior](https://docs.getbifrost.ai/features/retries-and-fallbacks)). If an alternate route serves a continuing session, retain the actual request sequence and final result. The evaluator should distinguish the selected route from the application state that lets the agent continue. Both are necessary to explain a recovered multi-turn task.
+Capture the configured [recovery policy](https://docs.getbifrost.ai/features/retries-and-fallbacks) with the affinity trial. If an alternate route serves a continuing session, retain the actual request sequence and final result. The evaluator should distinguish the selected route from the application state that lets the agent continue. Both are necessary to explain a recovered multi-turn task.
 
-Choose the documented session convention supported by the deployed release and inspect the received request evidence ([Bifrost request options](https://docs.getbifrost.ai/providers/request-options)). Preserve explicit destination choices separately from session identifiers. The same task can be sent under different request forms, and those forms should not be pooled without labels when interpreting routing observations.
+Choose the documented [session convention](https://docs.getbifrost.ai/providers/request-options) supported by the deployed release and inspect the received request evidence. Preserve explicit destination choices separately from session identifiers. The same task can be sent under different request forms, and those forms should not be pooled without labels when interpreting routing observations.
 
-Use the request detail to reconstruct served providers and opaque credential references where the selected evidence provides them ([Bifrost request records](https://docs.getbifrost.ai/features/observability/default)). Keep raw references beside normalized fields. The buyer should be able to compare a continuing session, a fresh session and a controlled policy change without relying on a screenshot of one final model response.
+Use the [request detail](https://docs.getbifrost.ai/features/observability/default) to reconstruct served providers and opaque credential references where the selected evidence provides them. Keep raw references beside normalized fields. The buyer should be able to compare a continuing session, a fresh session and a controlled policy change without relying on a screenshot of one final model response.
 
-Treat provider cache behavior as an observed result with its own evidence ([Bifrost prompt caching](https://docs.getbifrost.ai/features/prompt-caching)). Preserve the provider, model, key reference and warm-versus-cold treatment used by the fixture. A session relationship can be relevant to locality, but a cache claim should cite actual usage evidence under the tested conditions rather than infer a hit from route continuity alone.
+Treat [provider cache behavior](https://docs.getbifrost.ai/features/prompt-caching) as an observed result with its own evidence. Preserve the provider, model, key reference and warm-versus-cold treatment used by the fixture. A session relationship can be relevant to locality, but a cache claim should cite actual usage evidence under the tested conditions rather than infer a hit from route continuity alone.
 
-Keep authenticated caller mapping with session identity in the dataset ([Bifrost caller scope](https://docs.getbifrost.ai/features/governance/virtual-keys)). Use opaque values and distinct fixture principals. Similar human-readable labels should not merge tasks, costs or outcomes. The architecture packet should explain who issues the identifier and when a new business task receives a new relationship under the application design.
+Keep the authenticated [caller mapping](https://docs.getbifrost.ai/features/governance/virtual-keys) with session identity in the dataset. Use opaque values and distinct fixture principals. Similar human-readable labels should not merge tasks, costs or outcomes. The architecture packet should explain who issues the identifier and when a new business task receives a new relationship under the application design.
 
 
 ![SESSION AFFINITY: Session identity to Eligible routes to Bifrost affinity to Task continuity.](./figure.png)
@@ -223,6 +223,6 @@ Read the [long-running agent gateway shortlist](/blog/ai-gateways-long-running-a
 
 Documentation reviewed on 26 November 2026. Product descriptions are attributed to the linked primary documentation. The worksheets and evaluation scenarios are proposed methods, not reported product benchmark results.
 
-- [Bifrost session affinity](https://docs.getbifrost.ai/providers/session-affinity): session identifiers and eligible provider/key preference.
-- [Bifrost provider routing](https://docs.getbifrost.ai/providers/provider-routing): route selection context.
-- [Bifrost OpenTelemetry](https://docs.getbifrost.ai/features/otel): request tracing and application-owned correlation fields.
+- [Session affinity](https://docs.getbifrost.ai/providers/session-affinity): session identifiers and eligible provider/key preference.
+- [Provider routing](https://docs.getbifrost.ai/providers/provider-routing): route selection context.
+- [OpenTelemetry](https://docs.getbifrost.ai/features/otel): request tracing and application-owned correlation fields.

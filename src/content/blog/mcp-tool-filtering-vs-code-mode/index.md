@@ -22,7 +22,7 @@ The buyer's question is not simply which approach produces the smallest initial 
 
 ## Filtering answers a scope question
 
-[Bifrost tool filtering](https://docs.getbifrost.ai/mcp/filtering) documents controlling MCP tool availability. Start by defining the caller's approved business authority, then map that authority to the tools the workflow needs.
+Bifrost's [tool-filtering documentation](https://docs.getbifrost.ai/mcp/filtering) explains how to control MCP tool availability. Start by defining the caller's approved business authority, then map that authority to the tools the workflow needs.
 
 A reader agent may need search and retrieval operations while an editor agent also needs a reversible update operation. These scopes should be defined independently of whether the model uses ordinary tool calls or code orchestration. The business policy does not change when the interface changes.
 
@@ -30,7 +30,7 @@ A scoped catalog can also make the model's choice more understandable by removin
 
 ## Code Mode answers an orchestration question
 
-[Bifrost Code Mode](https://docs.getbifrost.ai/mcp/code-mode) documents a compact meta-tool interface for discovering tool files, loading interfaces and executing code that orchestrates tools. The model interacts with that interface instead of receiving the same direct tool surface used by an ordinary-calling candidate.
+Its [Code Mode guide](https://docs.getbifrost.ai/mcp/code-mode) documents a compact meta-tool interface for discovering tool files, loading interfaces and executing code that orchestrates tools. The model interacts with that interface instead of receiving the same direct tool surface used by an ordinary-calling candidate.
 
 This can change how discovery and intermediate processing occur. The evaluation should inspect the complete run: loaded interfaces, generated code, underlying tool calls, returned results and final task artifact. Measuring the first prompt alone leaves much of that sequence unobserved.
 
@@ -96,15 +96,15 @@ The final decision artifact should state the tool scope, orchestration interface
 
 ## Document the scope and orchestration interfaces
 
-Identify where the agent client obtains discovery and where upstream tools are connected ([Bifrost MCP gateway roles](https://docs.getbifrost.ai/mcp/overview)). This diagram should also show the application approval and verification steps. Scope and orchestration operate inside a wider task flow, so the buyer needs a complete responsibility map rather than a diagram that ends at the gateway response.
+Use the [MCP gateway roles](https://docs.getbifrost.ai/mcp/overview) to identify where the agent client obtains discovery and where upstream tools are connected. This diagram should also show the application approval and verification steps. Scope and orchestration operate inside a wider task flow, so the buyer needs a complete responsibility map rather than a diagram that ends at the gateway response.
 
-Record the curated endpoint used by the client and its approved tool inventory ([Bifrost Virtual MCPs](https://docs.getbifrost.ai/mcp/virtual-mcps)). Keep the source catalog and published catalog distinguishable. The experiment can then compare a broad approved surface with a task-relevant subset without losing the reason each operation was included. A scope choice should have an accountable owner.
+Record the curated [Virtual MCP endpoint](https://docs.getbifrost.ai/mcp/virtual-mcps) used by the client and its approved tool inventory. Keep the source catalog and published catalog distinguishable. The experiment can then compare a broad approved surface with a task-relevant subset without losing the reason each operation was included. A scope choice should have an accountable owner.
 
-For supported per-user upstream flows, document whether the catalog came from the caller's account ([Bifrost Per-Caller Discovery](https://docs.getbifrost.ai/mcp/per-caller-discovery)). That mechanism is distinct from applying gateway filtering to a shared discovered catalog. The identity matrix should say which one is under test. Keep upstream account references opaque while preserving enough evidence to explain each observed tool set.
+For supported per-user upstream flows, document whether the catalog came from the caller's account through [Per-Caller Discovery](https://docs.getbifrost.ai/mcp/per-caller-discovery). That mechanism is distinct from applying gateway filtering to a shared discovered catalog. The identity matrix should say which one is under test. Keep upstream account references opaque while preserving enough evidence to explain each observed tool set.
 
-Use the same intended principal when comparing interfaces ([Bifrost client authentication](https://docs.getbifrost.ai/mcp/gateway-auth)). Ordinary calling and Code Mode should not receive different authority merely because two test clients were configured differently. Confirm the mapping with allowed and denied fixtures. The resulting comparison then concerns orchestration and context, with the policy contract held constant.
+Use the same intended principal for [client authentication](https://docs.getbifrost.ai/mcp/gateway-auth) when comparing interfaces. Ordinary calling and Code Mode should not receive different authority merely because two test clients were configured differently. Confirm the mapping with allowed and denied fixtures. The resulting comparison then concerns orchestration and context, with the policy contract held constant.
 
-Retain the full request sequence and the underlying business operation references ([Bifrost execution tracing](https://docs.getbifrost.ai/features/otel)). This is necessary to compare later documentation loading, generated code and direct tool calls on the same task. Measure total included work and independently verify the final artifact. The trace provides the route through the task; the external rubric determines acceptance.
+Use [execution tracing](https://docs.getbifrost.ai/features/otel) to retain the full request sequence and the underlying business operation references. This is necessary to compare later documentation loading, generated code and direct tool calls on the same task. Measure total included work and independently verify the final artifact. The trace provides the route through the task; the external rubric determines acceptance.
 
 
 ## Scope and orchestration cases
@@ -220,6 +220,6 @@ Run the [Code Mode evaluation guide](/blog/bifrost-mcp-code-mode-evaluation/) an
 
 Documentation reviewed on 26 November 2026. Product descriptions are attributed to the linked primary documentation. The worksheets and evaluation scenarios are proposed methods, not reported product benchmark results.
 
-- [Bifrost tool filtering](https://docs.getbifrost.ai/mcp/filtering): available tool scope.
-- [Bifrost Code Mode](https://docs.getbifrost.ai/mcp/code-mode): meta-tool discovery and code orchestration.
-- [Bifrost tool execution](https://docs.getbifrost.ai/mcp/tool-execution): explicit tool execution workflow.
+- [Tool filtering](https://docs.getbifrost.ai/mcp/filtering): available tool scope.
+- [Code Mode](https://docs.getbifrost.ai/mcp/code-mode): meta-tool discovery and code orchestration.
+- [Tool execution](https://docs.getbifrost.ai/mcp/tool-execution): explicit tool execution workflow.

@@ -36,7 +36,7 @@ The third entry is a framework-based architecture rather than an identical manag
 
 ## 1. Bifrost: discover using the caller's account
 
-[Bifrost Per-Caller Discovery](https://docs.getbifrost.ai/mcp/per-caller-discovery) documents discovery with the caller's credential for supported per-user authentication types. This gives the pilot a direct identity-to-catalog test. Its [tool filtering](https://docs.getbifrost.ai/mcp/filtering) can then express the approved gateway surface.
+Bifrost's [Per-Caller Discovery guide](https://docs.getbifrost.ai/mcp/per-caller-discovery) describes discovery with the caller's credential for supported per-user authentication types. This gives the pilot a direct identity-to-catalog test. Its [tool filtering](https://docs.getbifrost.ai/mcp/filtering) can then express the approved gateway surface.
 
 The primary recommendation is to evaluate these controls together: authenticate the caller, establish the upstream account, discover its available tools and apply the intended scope. Keep the exact identity mode and server configuration with the test result so another operator can reproduce the observation.
 
@@ -102,15 +102,15 @@ A reviewable result explains who the caller is, which account discovery used, wh
 
 ## Review the credential and catalog path
 
-Begin with the client identity presented to Bifrost ([Bifrost gateway authentication](https://docs.getbifrost.ai/mcp/gateway-auth)). Keep that identity separate from the upstream account used by the connected server. The test record should show how the authenticated caller maps to the fixture principal before interpreting its catalog. A successful upstream administrator connection is useful setup evidence but does not replace the caller-specific observation.
+Begin with the [client authentication](https://docs.getbifrost.ai/mcp/gateway-auth) that establishes the identity presented to Bifrost. Keep that identity separate from the upstream account used by the connected server. The test record should show how the authenticated caller maps to the fixture principal before interpreting its catalog. A successful upstream administrator connection is useful setup evidence but does not replace the caller-specific observation.
 
-Record the lifecycle operation used to establish, refresh or revoke the fixture connection ([Bifrost MCP sessions](https://docs.getbifrost.ai/mcp/sessions)). A before-and-after permission test needs a known lifecycle boundary. Keep the credential value outside the report and retain only the opaque account reference plus the relevant state evidence. The expected catalog should be associated with the connected state that actually produced it.
+Record the [MCP session lifecycle](https://docs.getbifrost.ai/mcp/sessions) operation used to establish, refresh or revoke the fixture connection. A before-and-after permission test needs a known lifecycle boundary. Keep the credential value outside the report and retain only the opaque account reference plus the relevant state evidence. The expected catalog should be associated with the connected state that actually produced it.
 
-Preserve connection state when diagnosing discovery ([Bifrost connection lifecycle](https://docs.getbifrost.ai/mcp/connections)). An unavailable connection and a connected account with an intentionally small catalog represent different conditions. The evaluator should not classify both as the same missing-tool result. Keep the underlying connection observation beside the discovery snapshot so the operating team can assign follow-up to the correct owner.
+Preserve [connection state](https://docs.getbifrost.ai/mcp/connections) when diagnosing discovery. An unavailable connection and a connected account with an intentionally small catalog represent different conditions. The evaluator should not classify both as the same missing-tool result. Keep the underlying connection observation beside the discovery snapshot so the operating team can assign follow-up to the correct owner.
 
-If the agent consumes resources or prompts from the server, include those surfaces in the identity matrix ([Bifrost resources and prompts](https://docs.getbifrost.ai/mcp/resources-and-prompts)). A tools-only test does not describe every piece of discovery the production client may use. Freeze the relevant names and contents or fingerprints, and verify that the intended caller receives the approved version during the task trial.
+If the agent consumes [resources or prompts](https://docs.getbifrost.ai/mcp/resources-and-prompts) from the server, include those surfaces in the identity matrix. A tools-only test does not describe every piece of discovery the production client may use. Freeze the relevant names and contents or fingerprints, and verify that the intended caller receives the approved version during the task trial.
 
-Review the gateway scope after identifying the upstream discovery mechanism ([Bifrost virtual-key tool controls](https://docs.getbifrost.ai/features/governance/mcp-tools)). The catalog can be shaped by several explicit boundaries, and the decision packet should explain their order. Compare the actual returned tool set with the approved expectation, then pair it with an execution probe. This keeps the recommendation tied to observed caller behavior under the recorded configuration.
+Review the [virtual-key tool controls](https://docs.getbifrost.ai/features/governance/mcp-tools) after identifying the upstream discovery mechanism. The catalog can be shaped by several explicit boundaries, and the decision packet should explain their order. Compare the actual returned tool set with the approved expectation, then pair it with an execution probe. This keeps the recommendation tied to observed caller behavior under the recorded configuration.
 
 
 ![CALLER DISCOVERY: Caller identity to Upstream account to Bifrost discovery to Execution check.](./figure.png)
@@ -220,7 +220,7 @@ Apply the [permission regression checklist](/blog/mcp-permission-regression-chec
 
 Documentation reviewed on 26 November 2026. Product descriptions are attributed to the linked primary documentation. The worksheets and evaluation scenarios are proposed methods, not reported product benchmark results.
 
-- [Bifrost Per-Caller Discovery](https://docs.getbifrost.ai/mcp/per-caller-discovery): supported credential and discovery scope.
-- [Bifrost tool filtering](https://docs.getbifrost.ai/mcp/filtering): gateway tool visibility controls.
+- [Per-Caller Discovery](https://docs.getbifrost.ai/mcp/per-caller-discovery): supported credential and discovery scope.
+- [Tool filtering](https://docs.getbifrost.ai/mcp/filtering): gateway tool visibility controls.
 - [LiteLLM MCP](https://docs.litellm.ai/docs/mcp): MCP gateway setup and authorization.
 - [FastMCP gateway](https://gofastmcp.com/docs/servers/composition): framework-based gateway composition.
