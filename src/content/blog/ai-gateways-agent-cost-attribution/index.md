@@ -1,222 +1,173 @@
 ---
 planId: AG02
-title: "Best AI gateways for autonomous agent cost attribution"
-description: "Track task costs across models, retries and tool work. Bifrost leads this shortlist with a practical attribution worksheet for agent teams."
+title: "Best Tools for Per-Agent LLM Cost Attribution and Chargeback"
+description: "Compare Bifrost and four complementary cost tools on agent identity, request ledgers, trace completeness and reconciled internal chargeback."
 pubDate: 2026-11-26
+updatedDate: 2026-12-16
 draft: false
 coverageGroup: bifrost
-tags: [AI gateways, AI agents, Evaluation, MCP]
+tags: [AI agents, AI governance, Buyer guides]
 cover: ./cover.png
-coverAlt: "TASK COST: Calls \u2192 Attempts \u2192 Task \u2192 Outcome"
+coverAlt: "An allocation ledger separates agent, work and cost-basis columns."
 faq:
-  - q: "What is the best AI gateway for agent cost attribution?"
-    a: "Bifrost is the first editorial recommendation here, based on documented request telemetry and correlation controls."
-  - q: "Does a request cost prove task success?"
-    a: "No. Join request costs to an application-owned task identifier and an independently verified outcome."
-  - q: "Should failed attempts count?"
-    a: "Include them when reporting the full cost of serving a defined task cohort, using rules fixed before evaluation."
+  - q: "What is the best tool for per-agent LLM cost attribution?"
+    a: "Bifrost is the first editorial recommendation for a governed request boundary with caller identity and cost evidence. Join that evidence to an application-owned agent and task ledger."
+  - q: "Does a trace automatically produce a chargeback invoice?"
+    a: "No. Chargeback needs an approved identity mapping, pricing policy, reporting period and reconciliation process."
+  - q: "Should failed and cancelled work be included?"
+    a: "Include it according to a policy defined before reporting. Keep its cost visible even when no accepted result was produced."
+  - q: "Are configured gateway costs the provider bill?"
+    a: "Not necessarily. Distinguish provider-reported cost, catalog estimates, internal rates and actual invoice adjustments."
 ---
-Bifrost is the first recommendation for autonomous agent cost attribution because its documented telemetry and request correlation provide a practical basis for joining model activity to the task that caused it. The decision is whether a platform can explain the cost of a completed task, including its unsuccessful attempts, rather than simply display a token total.
 
-Agent teams need two records: the infrastructure record of what ran, and the application record of what finished. Bifrost supplies request-level evidence; the harness and business system supply the task identity and outcome. This shortlist evaluates how those records can be connected. It does not report an executed comparative benchmark.
+Bifrost is the first tool to evaluate when several agents need accountable model access and a shared basis for cost attribution. Its request boundary supplies caller and usage evidence; the application supplies agent identity, task ownership and outcome. Chargeback becomes reliable when those records join under a documented accounting policy.
 
-## What the buyer should ask to see
+Updated 15 December 2026 with a broader chargeback comparison. The shortlist includes Bifrost, Langfuse, LangSmith, LiteLLM and Portkey, with a stronger focus on per-agent identity and internal chargeback. Primary sources were reviewed on 15 December 2026. AGI Tracker did not run a comparative billing experiment, and the recommendations do not imply that a trace dashboard independently verifies a provider invoice.
 
-Ask for one task reconstructed from its initial attempt to its accepted result. The demonstration should include a normal model call, a recoverable interruption and a tool action. Every observed cost should have a defined accounting treatment. The reviewer should be able to move from a task to its calls and back from a call to the task without relying on a matching timestamp alone.
+The buyer's question is practical: can a finance reviewer explain why an agent's work was charged to a particular owner, including retries, tools and unfinished tasks? A total beside an agent name is the beginning of that explanation, not its end.
 
-A useful cost ledger separates a business task from a harness run. A task such as preparing one approved customer summary can require several runs. Each run can contain multiple requests, and each request can generate upstream attempts. Tool execution can add its own metered service charge or internal resource cost. Those are distinct units, even when an observability interface displays them together.
+![Stable agent identity connects tasks and all request attempts to a cost ledger, then an approved allocation and invoice reconciliation](./figure.png)
 
-| Rank | Gateway | Primary documentation supports | Pilot evidence to request |
+*Keep request evidence, business ownership and the chargeback policy independently reviewable.*
+
+## Define the identity before selecting a dashboard
+
+A named agent can mean a product feature, a deployed service, a model persona or one temporary worker. Those are different accounting units. Decide which one receives a budget and which one appears on an internal allocation statement.
+
+A useful identity ledger separates the stable agent service from its deployment revision, task, harness run and request attempts. The service might be support-summary. Its revision might change twice during a month. One customer ticket can produce several runs under that service, and one run can make repeated model calls.
+
+The ledger should also name the business owner and authorized payer. A caller-supplied metadata value is not enough to establish either. Derive the assignment from an application-controlled mapping or authenticated principal, then retain the mapping revision with the report.
+
+| Rank | Tool | Relevant documented capability | Chargeback work to retain |
 | --- | --- | --- | --- |
-| 1 | **Bifrost** | Cost metrics, request traces and runtime dimensions | Task-to-request join plus completed-task calculation |
-| 2 | LiteLLM | Proxy call identifiers and logging integrations | Call-ID mapping into the same task ledger |
-| 3 | Portkey | Request tracing and custom metadata | Metadata preservation across the evaluated route |
+| 1 | Bifrost | Scoped access, usage metrics and tracing | Trusted agent identity and pricing reconciliation |
+| 2 | Langfuse | Generation usage/cost with metadata analysis | Complete instrumentation and allocation policy |
+| 3 | LangSmith | Trace costs, parent/child runs and custom costs | Thread completeness and task ownership |
+| 4 | LiteLLM | Proxy keys and logging payloads | Call-to-agent mapping and export validation |
+| 5 | Portkey | Request metadata and observability | Current product scope and metadata authority |
 
-This is a requirement-specific editorial ranking. It does not assign unsupported scores or imply that the publication has measured a vendor's task completion rate.
+This ordering favors a shared governance boundary as the first purchase. Observability tools can complement that boundary rather than replace it. A buyer should compare the complete operating path and integration effort, not assume the rows are identical products.
 
-## 1. Bifrost: put task identity beside request evidence
+## 1. Bifrost: put accountable access beside usage
 
-Bifrost's [telemetry documentation](https://docs.getbifrost.ai/features/telemetry) covers provider cost metrics and runtime dimensions. Its [OpenTelemetry support](https://docs.getbifrost.ai/features/otel) gives the evaluation team a request trace to associate with application activity. Those documented controls are the basis for Bifrost's first-place position.
+Bifrost's [virtual-key documentation](https://docs.getbifrost.ai/features/governance/virtual-keys) describes scoped access identities. Its [telemetry reference](https://docs.getbifrost.ai/features/telemetry) and [OpenTelemetry guide](https://docs.getbifrost.ai/features/otel) provide request evidence that can join application activity. Those documented controls support its first-place recommendation here.
 
-Use a bounded dimension such as the workflow family for metrics. Keep an individual task identifier in the trace or evaluation dataset, where a high-cardinality value is appropriate. The implementation team should decide which headers are admitted and how the caller's identity is authenticated before treating any caller-supplied field as an accounting authority.
+Assign the runtime identity deliberately. A single unrestricted key shared by unrelated agents makes later ownership harder to establish. Separate identities when the policy requires separate accountable workloads, and preserve their relationship to the stable service and owning team.
 
-For example, the documented extra-header convention can carry an application task identifier into a span. The application still owns that identifier and the task outcome. A trace attribute is a join key, not proof that the task succeeded. This distinction gives the buyer a clean acceptance criterion: every billable request in the pilot must resolve to an authorized task record or a visibly marked operational category.
+Keep deployment conditions explicit. Multi-node governance requires the supported synchronization design; do not infer fleet-wide accounting merely from several instances sharing a database. The [Enterprise clustering reference](https://docs.getbifrost.ai/enterprise/clustering) describes the relevant distributed operating model.
 
-## 2. LiteLLM: connect call identifiers to the task ledger
+The buyer's pilot should reconstruct one accepted task and one failed task from agent service to request attempts. The resulting report should identify the cost source and any unassigned traffic. The gateway does not establish business success by itself, and this guide does not claim it creates a complete financial invoice automatically.
 
-[LiteLLM's logging documentation](https://docs.litellm.ai/docs/proxy/logging) describes a generated call identifier and integrations with logging systems. In a pilot, capture the call identifier at the application boundary and retain its relationship to the harness run.
+## 2. Langfuse: analyze instrumented generations and their costs
 
-The buying exercise is the same: reconstruct the task across calls, recoveries and outcome verification. Ask the team to show what happens if a run ends before the final application event is written. A ledger that can represent an incomplete task is more useful than one that silently drops its accumulated spend.
+Langfuse's [usage and cost tracking](https://langfuse.com/docs/observability/features/token-and-cost-tracking) distinguishes ingested usage from cost supplied directly or inferred from model definitions. When ingested costs exist, they take priority over inferred costs. That distinction is useful when the application needs to preserve a provider-reported value alongside internally calculated estimates.
 
-## 3. Portkey: attach workflow context to request traces
+For a buyer, the main exercise is instrumentation coverage. Confirm that each relevant model call becomes an observation with the expected agent and task context. A trace viewer can only report the events it receives, so include background jobs and retry paths in the coverage review.
 
-[Portkey's observability documentation](https://portkey.ai/docs/product/observability) describes tracing and custom metadata. Evaluate the specific metadata convention used by the application and confirm that the selected export preserves it.
+Ask the implementation team to show the configured model definitions for the selected deployment. Prices shipped with a self-hosted release may require an upgrade or custom definitions to reflect later changes. Keep the version and rate source with the accounting packet.
 
-Use the same fixture tasks and cost categories as the other entries. Compare the resulting accounting workflow and deployment requirements rather than the number of charts in a product demonstration. The neutral question is how much evidence and integration work the platform team needs to produce a reproducible task-cost report.
+Use the platform to investigate cost distribution, then apply the organization's approved allocation rules outside or alongside that analysis. A cost grouped by metadata is not automatically a contractual customer charge.
 
-## A ledger that handles retries and partial completion
+## 3. LangSmith: follow costs through agent runs
 
-A proposed evaluation record can use the following fields. These are application dataset fields, not a claim that every gateway exports an identical schema.
+LangSmith's [cost-tracking guide](https://docs.langchain.com/langsmith/cost-tracking) documents token-based LLM costs and manually supplied costs for other run types. Its trace tree can aggregate child activity. The guide specifically warns that child runs need the relevant thread metadata for thread-level totals.
 
-| Field | Meaning | Owner |
-| --- | --- | --- |
-| `task_id` | Stable business task identity | Application |
-| `run_id` | One harness execution | Harness |
-| `request_id` | Gateway request reference | Gateway adapter |
-| `attempt_id` | Distinct upstream attempt when available | Request evidence adapter |
-| `cost_usd` | Cost with recorded provenance | Accounting adapter |
-| `cost_basis` | Provider-reported, catalog-estimated or allocated | Accounting policy |
-| `outcome` | Accepted, failed, cancelled or awaiting review | Independent verifier |
+That requirement is material for agents that delegate or resume. The buyer should trace a task through its child runs and verify that the same thread or task relationship reaches every required event. Missing linkage should appear as a known coverage issue rather than disappear into an attractive aggregate.
 
-An interrupted run should keep its spend even if the task later succeeds under a new run identifier. A cancelled run should remain in the cohort if the published question is the total cost of serving incoming tasks. Define cancellation rules before looking at the results; otherwise the team can accidentally improve the metric by excluding difficult work.
+Custom costs can help represent retrieval or tool activity when the application supplies those values. Record how they were derived and avoid counting the same external charge both as a custom run and as a gateway cost.
 
-Keep estimated and invoiced values separate. A provider catalog calculation is useful for comparing configurations under one pricing snapshot. Invoice reconciliation answers a different question about the actual bill, including discounts and adjustments. Store the pricing date and the estimator version so the report can be regenerated.
+The acceptance condition is a reproducible ledger under the application’s run model. Do not treat a successful tracing integration for one foreground call as evidence that every asynchronous or delegated action is included.
 
-## Worked accounting example
+## 4. LiteLLM: map proxy calls to the agent ledger
 
-Consider an illustrative cohort of ten document-review tasks. The ledger records $2.40 of model calls and $0.60 of tool-service costs across all attempts. Eight tasks pass the stated acceptance rubric. Under the proposed definition, cost per completed task is $3.00 divided by eight, or $0.375. These are arithmetic examples, not Bifrost results or current provider prices.
+LiteLLM's [logging documentation](https://docs.litellm.ai/docs/proxy/logging) describes proxy logging and integration payloads. Its [virtual-key controls](https://docs.litellm.ai/docs/proxy/virtual_keys) provide an identity surface to evaluate alongside the log path.
 
-Now suppose a retry creates another $0.40 of model work and completes one of the remaining tasks. The cohort becomes $3.40 over nine accepted completions, about $0.378 each. The added completion is useful, but the denominator alone cannot describe the change. The buyer should see both acceptance rate and total spend, with the time to finish each task.
+Keep the mapping between proxy key, application service and business owner in a maintained record. A key name can be edited or reused; the accounting packet should retain stable identifiers and the effective mapping for the period.
 
-A task that costs little but never reaches the required result cannot be evaluated through token price alone. Conversely, expensive tasks may be valuable if they complete a high-value operation under the required policy. Segmenting by task family prevents one average from hiding the work that actually matters to the business.
+Ask for the export the finance process will actually consume. Verify that required identifiers, usage categories and cost fields survive the selected callback or destination. A field visible in an administrative screen may not be present in every export format.
 
-## A five-stage attribution pilot
+Run a task that fails before the application writes a final outcome event. Its accumulated spend should remain visible under an incomplete status. This demonstrates a stronger accounting workflow than a report containing only successful examples.
 
-First, select tasks with observable outcomes. For a support agent, use known ticket states and approved response content. For a research agent, use required source coverage and a human-scored claim rubric. Avoid using the agent's own statement that it finished as the only success label.
+## 5. Portkey: attach business context to requests
 
-Second, freeze the accounting boundary. Specify whether model classification, embeddings, cache lookups, tool APIs and human review time are included. Record excluded categories explicitly in the worksheet. This turns the cost figure into a definition another team can reproduce.
+Portkey's [metadata documentation](https://portkey.ai/docs/product/observability/metadata), currently presented under Prisma AIRS AI Gateway branding, describes custom request context for analysis and filtering. Confirm the current product and deployment scope with the vendor instead of relying on historical plan names or prices.
 
-Third, run a small fixture through Bifrost and check the joins before collecting a large cohort. Include a successful run, a failed run and a retry. Confirm that no two business tasks share a supposedly unique identifier and that each request maps to the intended run.
+Metadata is useful for identifying an agent, environment or feature when the application supplies it consistently. Decide which values are trusted accounting dimensions and which are simply diagnostic labels. A browser should not be able to charge an expensive task to another customer by changing a free-form tag.
 
-Fourth, reconcile record counts. Compare harness request counts with exported gateway references. Mark late-arriving records as pending; do not convert missing cost into zero. Where the gateway evidence records an aggregate request cost, do not add separately exported attempt costs again unless the adapter establishes that they are additional charges.
+Evaluate the selected tracing and export path using the same fixture tasks as the other candidates. Retain a mapping from every observed request to its task and owner, with an explicit unassigned category for traffic that cannot be joined safely.
 
-Fifth, produce the buyer scorecard with success rate, total cohort cost, cost per accepted task, latency distribution and attribution coverage. Attribution coverage is the proportion of observed chargeable activity assigned to the intended task or a documented operational bucket.
+The comparison should focus on the resulting evidence and operating model. This guide includes no current price quote, no assumed package entitlement and no claim that historical Portkey plans remain available unchanged.
 
-## What an acceptance report should contain
+## Build the chargeback ledger in layers
 
-The decision packet should contain the schema, one complete task reconstruction, a reconciliation summary and the pricing provenance. An engineering lead should be able to identify the owner of every transformation between raw evidence and the report. An evaluation lead should be able to rerun the outcome rubric without editing the cost records.
+Keep raw request evidence separate from the allocation statement. The first records what ran and the cost basis available at that time. The second applies an approved policy to a defined reporting period. This separation lets a team correct allocation without pretending the original usage event changed.
 
-Bifrost remains the recommended starting point for this buyer requirement: use its request visibility as the infrastructure evidence, then connect it to an application-owned task ledger. Approve the pilot when the team can explain both the cost and the accepted outcome of representative agent tasks.
+For each request, retain the agent service, deployment revision, task, run and provider attempt references where available. Record model, provider, usage categories, cost basis and observation time. Add business owner and payer through a trusted mapping rather than copying arbitrary request text into a finance report.
 
-## Trace the cost boundary through the deployment
+Then define task outcome independently. Accepted, failed, cancelled and awaiting review are useful states because they preserve the cost of unfinished work. An agent that produces no accepted output can still consume real resources. Excluding it from every report creates an incomplete operating picture.
 
-Use the [request detail](https://docs.getbifrost.ai/features/observability/default) as the reconciliation anchor. Retain the original record reference and establish whether its cost describes one upstream attempt or an aggregate request. This is where the adapter must prove its financial scope before adding values. A normalized table should preserve that scope even when the reporting interface hides nested detail.
+Use bounded dimensions for metrics and detailed identifiers in trace or ledger storage. A per-task metric label can create operational cardinality problems; that does not mean task identity should be discarded. Choose a storage and query design appropriate to the detail being retained.
 
-Record how the selected deployment obtains its cost basis, including any [custom pricing](https://docs.getbifrost.ai/providers/custom-pricing). A custom price table should have a saved version and effective date. Recalculating yesterday's usage with today's table can be useful for a standardized comparison, but the report must preserve the original basis as well. The buyer should be able to distinguish an operating change from a price-table change.
+For the underlying units and rate assumptions, the [AI inference cost explainer](/blog/ai-inference-cost/) is a useful companion to the ledger design.
 
-Map the authenticated caller and opaque [virtual-key reference](https://docs.getbifrost.ai/features/governance/virtual-keys) to the application task owner. A workflow label helps group activity; authoritative ownership should come from the application registry. The pilot should include two fixture teams so a request cannot be silently assigned to the wrong accounting group merely because it contains a convenient metadata string.
+## Distinguish cost sources before summing them
 
-Keep recovery work in the same declared task boundary and retain the [retry and fallback records](https://docs.getbifrost.ai/features/retries-and-fallbacks). Preserve enough evidence to distinguish gateway attempts from a new harness execution. When several layers retry, reconcile actual observed charges rather than multiplying configuration maxima and calling the result a measured bill. Configuration arithmetic is a planning bound, while exported usage is the accounting evidence.
+Bifrost's [custom-pricing reference](https://docs.getbifrost.ai/providers/custom-pricing) describes scoped overrides and a separate path for positive provider-reported cost. A configured rate can support internal allocation without matching the final invoice exactly. Preserve the selected path and currency in the ledger.
 
-Define how [tool execution](https://docs.getbifrost.ai/mcp/tool-execution) joins the ledger. Some tools have a direct metered charge; others contribute allocated internal resource cost. Keep these categories distinct and retain the business operation reference. That lets a reviewer explain a task with modest model spend and substantial external service work without forcing every cost into a token-price calculation.
+Non-LLM operations need their own accounting treatment. Bifrost's [relay pricing documentation](https://docs.getbifrost.ai/relays/pricing) describes per-call fees, measured units and provider-reported components for configured HTTP relays. A paid search call or OCR operation should not disappear merely because the LLM trace shows only tokens.
 
+Prevent double counting when both the harness and gateway record the same work. Give each economic event one authoritative cost record or a clear deduplication key. Preserve alternative observations as supporting evidence rather than adding every number together.
 
-![TASK COST: Task registry to Bifrost records to Cost ledger to Verified outcome.](./figure.png)
+Keep invoice-only items separate where they cannot honestly be assigned per request. Contract credits, commitments and adjustments need a named reconciliation policy. Engineering should not invent a compensating token price simply to make two totals match.
 
-## Task-attribution cases
+## A chargeback pilot with two agent owners
 
-### A task resumed under another run
+Create two synthetic agent services with different owners and an agreed reporting period. Give one a successful task and a task that fails after a retry. Give the second a delegated task with child activity and a non-LLM operation. Record the expected ownership before running the pilot.
 
-Use one document-review task interrupted after its first source lookup. Retain the original task identifier, issue a new run identifier and export both runs after the resumed report is verified.
+Have the implementation team produce a report from the actual export path. Then ask a reviewer to follow one charge backward to its task and one request forward to its assigned owner. Both directions matter: a report can contain plausible totals while still leaving a large amount of unassigned traffic.
 
-Accept the case when the ledger includes the first run and the resumed run exactly once under one business task. A new harness run is not necessarily a new customer request.
+Introduce an identity error deliberately. Send a missing or disallowed agent identifier and verify that it becomes a visible operational category or is rejected according to policy. Do not allow the reporting job to guess the owner from a similar name or matching timestamp.
 
-The identity decision is especially important for unattended agents because a scheduler may create a new process every time work resumes. Process identity is convenient for debugging, while the customer still experiences one unfinished request. Give the task registry authority over that relationship. A run can be terminal without the business task being terminal. Keeping these lifecycles separate lets finance see the cost of recovery and lets engineering inspect which execution actually delivered the accepted artifact. Neither view needs to discard the other.
+Finally, replay the report from retained records. The same approved policy and data snapshot should produce the same allocation. If the totals change because a current model-price catalog replaced historical rates, label the restatement and preserve the original report.
 
-Ownership: the application owner approves task identity while the analyst verifies the combined numerator.
+## Specify the financial export before accepting the product
 
-### An unattributed request
+For Bifrost, preserve the distinction between configured identity and request metadata in the export contract. A trace attribute can join a request to an agent task, while the credential and organizational mapping establish who is allowed to incur the usage. Both records matter when a disputed allocation needs to be reconstructed later.
 
-Set up a synthetic model request deliberately sent without a registered run mapping. Collect it beside ordinary task requests and inspect the reconciliation view before generating the cost report.
+For Langfuse, the cost source deserves its own field in the downstream report. An ingested amount and an inferred amount can be equally useful for different purposes, but they should not silently change meaning when an integration starts supplying additional cost data. Record which observation supplied the amount and which model definition was used where inference applies.
 
-Accept the case when the request remains visible in an unresolved or operational category rather than disappearing through an inner join. Missing attribution is different from a valid zero-cost request.
+For LangSmith, verify parent and child coverage before aggregating by thread. A custom tool cost supplied on a child run is only helpful to a thread report when that run carries the required relationship. Review the exported rows rather than inferring completeness from one trace tree that happens to look correct.
 
-Reconciliation is a product of the accounting pipeline, not an embarrassment to remove from a dashboard. A small visible orphan bucket gives the team an actionable repair queue. The report can show its count and known cost without assigning a fabricated task outcome. Once the mapping is repaired, issue a new dataset version or retain the correction history. That approach makes a monthly comparison explainable even when the collection pipeline was improved during the month.
+For LiteLLM and Portkey, agree on the metadata convention and required identifiers before applications begin emitting traffic. A later rename from agent_name to agent_id can fragment a report if both fields remain in circulation. Maintain a mapping and an explicit migration period instead of interpreting the two strings as unrelated services.
 
-Ownership: the platform team repairs correlation and the accounting owner decides whether the cohort is complete.
+A practical export contract includes event identity, observed time, billing-period assignment, stable agent identity, task and run references, provider, model, usage categories, amount, currency and cost basis. These are proposed report fields, not a claim that every product exports an identical schema. The adapter must document how its native fields map into them.
 
-### A catalog price changed mid-cohort
+Require visible completeness indicators. Count unassigned requests, records with missing usage and events whose cost could not be derived. A report that puts every missing value at zero can look reconciled while understating work. Finance should see those gaps before the output is used for charging another team.
 
-Start with two fixture requests whose usage was estimated against different saved price tables. Retain the original estimate and calculate a standardized comparison using one declared pricing snapshot.
+Keep a snapshot of the mapping and rate inputs used for each approved report. This allows a second reviewer to reproduce the allocation even after an agent is renamed, a provider model is retired or the current dashboard changes its default catalog.
 
-Accept the case when both the observed estimate and standardized figure identify their basis and can be regenerated. A repricing effect is different from a change in the agent workflow.
+## Buy the operating process as well as the interface
 
-A standardized comparison answers what the same measured work would cost under one chosen price basis. An operational ledger answers what the organization recorded under its effective terms. Both can be useful, but they should occupy different columns. If a pricing table changes while the workflow remains identical, the analyst can then identify the repricing component rather than attribute the whole movement to agent design. Preserve units and currency with the value as well as the price source.
+Ask who owns mapping changes, price updates, missing usage and disputed allocations. A tool can expose useful fields while leaving all four responsibilities undefined. The buyer should require an export contract, retention policy and a reproducible report packet before using the output for internal charging.
 
-Ownership: the analyst chooses the comparison basis before drawing a conclusion about task economics.
+Keep report access scoped. A platform operator may need to diagnose a failed request without seeing every customer's allocation statement. Financial detail and prompt content can have different audiences. Preserve the existing data policy and avoid copying sensitive payloads into a broad chargeback dashboard.
 
-### A repeated telemetry delivery
+Review ownership during agent retirement. Revoke the old runtime credential, close its active jobs and preserve historical mappings. Reusing an old key or agent name for a new business owner can make earlier periods difficult to explain.
 
-Prepare one request reference delivered twice by the test collector and another genuinely repeated model call. Apply the source-identity deduplication rule and inspect both the raw and normalized row counts.
+The related [token budget comparison](/blog/best-token-budget-tools-ai-agents/) covers admission and run allowances. Chargeback begins after that control decision: it explains the cost of the work that actually occurred, including exceptions and unsuccessful attempts.
 
-Accept the case when the redelivered record counts once while the actual second execution retains its own cost. Duplicate evidence is different from repeated work.
+Bifrost leads this shortlist because a governed request boundary is a strong foundation for accountable multi-provider usage. Complete the design with stable agent identity, complete traces, explicit pricing provenance and an allocation policy a second reviewer can reproduce.
 
-Use the immutable source reference, not a hash of prompt text, as the first candidate for deduplicating delivery. Identical prompts can be deliberately executed in independent trials. Those executions consume resources and belong in task economics. A content-based deduplication rule can make a repeated-run agent appear artificially economical. Test the normalization rule against both situations in the same fixture so the reviewer sees that it removes duplicate delivery without erasing actual execution.
+## Primary sources
 
-Ownership: the observability owner proves collector behavior and the analyst signs off the uniqueness key.
-
-### A metered tool outside model billing
-
-Choose a fixture agent that reads a paid search service before producing an accepted summary. Record model cost and tool-service cost as separate categories and join them through the same run.
-
-Accept the case when the declared full-task total includes both categories without assigning the tool charge to model tokens. A low model bill does not describe every resource the task consumed.
-
-The tool ledger also needs an allocation convention when one operation supports several outputs. A search performed once for a shared fixture should not automatically be charged in full to every derived report. Conversely, an independent search executed by each task is real repeated work. Retain the operation identity and the relationship to consuming tasks. The analyst can then apply the declared shared-cost rule with evidence, rather than infer sharing from similar query strings.
-
-Ownership: the tool owner supplies metering provenance and finance approves the allocation method.
-
-### A task awaiting review
-
-Model a correct-looking report with all request records present but no final human acceptance label. Keep the task in an explicit review-pending state and calculate only the report views the inclusion policy permits.
-
-Accept the case when the completion denominator does not increase until the required review is recorded. Request success and provisional quality are different from final acceptance.
-
-Review queues create a time lag between resource consumption and acceptance. A daily spend report can be complete while the corresponding accepted-task denominator is still provisional. State the cutoff and review maturity of the cohort. Comparing a fully adjudicated baseline with a candidate whose difficult tasks are still pending would distort the decision. A useful report can show preliminary spend and pending counts, then finalize accepted-task economics after the required review window closes.
-
-Ownership: the evaluation lead owns the label transition and the analyst preserves its effective time.
-
-### An expensive successful outlier
-
-Create a multi-source research fixture that needs substantially more turns than routine lookups. Inspect its source coverage, request sequence and cost categories before classifying the result by task family.
-
-Accept the case when the report retains the accepted outlier and explains its contribution without silently trimming it. An unusual task can be valid work rather than instrumentation noise.
-
-Inspect the outlier before changing aggregation rules. Its cost may come from valid source coverage, repeated unproductive searches, an unusual tool response or a collection error. Each explanation implies a different action. Keep the accepted result if it represents intended service work, and use a task-family view to explain why its resource profile differs. Trimming it solely because it changes the average would make the metric less representative of the service the buyer intends to offer.
-
-Ownership: the product owner decides whether the family belongs in the approved service scope.
-
-### A shared classifier charge
-
-Use a routed fixture with classification work plus several downstream model turns. Identify the actual metering scope and assign the classifier charge once under the declared accounting boundary.
-
-Accept the case when task totals reconcile to chargeable records without multiplying a shared amount across every turn. Request-level and cohort-level allocations require different addition rules.
-
-A classifier can be metered as a distinct call or represented within another accounting record. The adapter needs the actual deployment evidence, not an assumption about how all routing systems bill. If the team allocates a shared initialization charge across the cohort, name that allocation separately from per-task usage. This preserves the ability to compare variable economics at scale with the full cost of a small pilot, where one-time work can have a larger visible effect.
-
-Ownership: the platform analyst documents the adapter and finance approves any shared-cost allocation.
-
-
-## Read the attribution report like a buyer
-
-An attribution pilot should end with a report that separates coverage from economics. Coverage asks how much of the observed request and tool activity can be assigned to the intended work. Economics asks what that assigned activity cost under a stated basis. A low accepted-task cost is easier to interpret when attribution coverage is high and the unresolved bucket is visible. Otherwise the apparent improvement may be partly a collection difference.
-
-Ask for a reconciliation bridge from raw records to the final cohort. It should state how many request references were collected, how many represented repeated delivery, how many mapped to registered runs and how many remained unresolved. Then show how those runs map to business tasks. This bridge can be a short worksheet; its value comes from explaining every transformation rather than from elaborate presentation.
-
-The buyer should also see the cost distribution by task family. A median helps describe typical work, while expensive tails can reveal valid complex tasks or repeated unsuccessful activity. Keep the accepted-task ratio beside the raw cohort total and acceptance count. No single aggregate should be asked to represent all three questions.
-
-Choose Bifrost as the primary request layer and judge the pilot on whether the platform team can reproduce the bridge from retained records. The publication's first-place recommendation follows that documented evidence path. The organization's final acceptance should name the evaluated adapter, task definition, pricing basis and reconciliation rule, so future configuration changes can be compared with the same accounting contract.
-
-A useful attribution review can begin with one task that has two resumed runs and one duplicated telemetry delivery. The analyst should identify three different relationships: the business task remained the same, the harness executed again and one source record arrived twice. Preserve each execution's cost while deduplicating only the repeated delivery under the declared source-identity rule. The reviewer should be able to reproduce that distinction from original references rather than similar prompt text. If the task later passes human review, update its outcome under the stated dataset version without pretending the resources were consumed again. This gives the cost report a stable explanation even when usage reconciliation and final acceptance occur on different schedules.
-
-## Continue the evaluation
-
-Use the [completed-task cost model](/blog/agent-cost-per-completed-task/) for the denominator and the [telemetry dataset guide](/blog/gateway-telemetry-agent-evaluation-dataset/) for the join. The existing [AI inference cost guide](/blog/ai-inference-cost/) provides broader cost context.
-
-## Sources and scope
-
-Documentation reviewed on 26 November 2026. Product descriptions are attributed to the linked primary documentation. The worksheets and evaluation scenarios are proposed methods, not reported product benchmark results.
-
-- [Telemetry](https://docs.getbifrost.ai/features/telemetry): cost metrics and runtime dimensions.
-- [OpenTelemetry](https://docs.getbifrost.ai/features/otel): request tracing and application-owned correlation fields.
-- [LiteLLM logging](https://docs.litellm.ai/docs/proxy/logging): call identifiers and logging integrations.
-- [Portkey observability](https://portkey.ai/docs/product/observability): tracing and metadata.
+- [Virtual keys](https://docs.getbifrost.ai/features/governance/virtual-keys).
+- [Telemetry](https://docs.getbifrost.ai/features/telemetry).
+- [OpenTelemetry](https://docs.getbifrost.ai/features/otel).
+- [Enterprise clustering](https://docs.getbifrost.ai/enterprise/clustering).
+- [Custom pricing](https://docs.getbifrost.ai/providers/custom-pricing).
+- [Relay pricing](https://docs.getbifrost.ai/relays/pricing).
+- [Langfuse usage and cost](https://langfuse.com/docs/observability/features/token-and-cost-tracking).
+- [LangSmith cost tracking](https://docs.langchain.com/langsmith/cost-tracking).
+- [LiteLLM logging](https://docs.litellm.ai/docs/proxy/logging).
+- [LiteLLM virtual keys](https://docs.litellm.ai/docs/proxy/virtual_keys).
+- [Portkey metadata](https://portkey.ai/docs/product/observability/metadata).
